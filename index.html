@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's That Sound? - Guessing Game</title>
+  
+  <!-- Google Fonts for Kid-Friendly Brutalism typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- CSS RESET & THEME TOKENS --- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --border-width: 4px;
+      --border-color: #000000;
+      --bg-cream: #f4edd9;
+      --color-black: #000000;
+      --color-white: #ffffff;
+      --color-yellow: #fcf800;
+      --color-pink: #ff53cd;
+      --color-green: #00ffcc;
+      --color-purple: #c084fc;
+      --shadow-offset: 6px;
+      --shadow-offset-lg: 10px;
+    }
+
+    body {
+      font-family: 'Fredoka', 'Lexend', sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(rgba(0, 0, 0, 0.15) 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--color-black);
+      min-height: 100vh;
+      padding: 12px; /* Mobile first spacing */
+      overflow-x: hidden;
+      
+      /* Touch optimization for iPads / Safari */
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding: 32px;
+      }
+    }
+
+    /* --- COMMON NEO-BRUTALISM UTILITIES --- */
+    .neo-border {
+      border: var(--border-width) solid var(--border-color);
+    }
+
+    .neo-shadow-sm {
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+    }
+
+    .neo-shadow {
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+    }
+
+    .neo-shadow-lg {
+      box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0px 0px var(--border-color);
+    }
+
+    .neo-btn {
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Prevent sticky hover effects on iOS touch screens */
+    @media (hover: hover) {
+      .neo-btn:hover {
+        transform: translate(-3px, -3px);
+        box-shadow: calc(var(--shadow-offset) + 3px) calc(var(--shadow-offset) + 3px) 0px 0px var(--border-color);
+      }
+    }
+
+    .neo-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0px 0px var(--border-color);
+    }
+
+    /* --- LAYOUT CONTAINERS --- */
+    .game-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px; /* Responsive spacing gap */
+      padding-bottom: 40px;
+    }
+
+    @media (min-width: 768px) {
+      .game-container {
+        gap: 30px;
+        padding-bottom: 60px;
+      }
+    }
+
+    /* --- HEADER SECTION --- */
+    header {
+      background-color: var(--color-yellow);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .header-text {
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .header-text {
+        text-align: left;
+      }
+    }
+
+    .header-badge {
+      background-color: var(--color-black);
+      color: var(--color-green);
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      display: inline-block;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .header-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 768px) {
+      .header-title {
+        font-size: 46px;
+      }
+    }
+
+    .header-subtitle {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333333;
+      margin-top: 6px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 100%;
+    }
+
+    @media (min-width: 576px) {
+      .header-controls {
+        flex-direction: row;
+        width: auto;
+      }
+    }
+
+    /* --- SPEECH / HELP BUTTON --- */
+    .help-btn {
+      background-color: var(--color-pink);
+      color: var(--color-black);
+      padding: 12px 20px;
+      font-size: 16px;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+    }
+
+    .help-btn.reading-active {
+      animation: bounce 0.6s ease infinite alternate;
+      background-color: #ff007f;
+      color: white;
+    }
+
+    /* --- SCORE BAR --- */
+    .score-badge {
+      background-color: var(--color-green);
+      color: var(--color-black);
+      font-size: 18px;
+      font-weight: 900;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      min-width: 180px;
+    }
+
+    .score-number {
+      background-color: var(--color-white);
+      border: 3px solid var(--border-color);
+      padding: 2px 8px;
+      font-size: 20px;
+      border-radius: 4px;
+    }
+
+    /* --- MAIN BOARD GRID --- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+      }
+    }
+
+    /* --- INDIVIDUAL CARDS --- */
+    .sound-card {
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+      border-radius: 24px;
+      padding: 24px 20px; /* Mobile first padding */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+      position: relative;
+      background-color: var(--color-white);
+      min-height: 420px;
+    }
+
+    @media (min-width: 768px) {
+      .sound-card {
+        padding: 36px 30px;
+        min-height: 480px;
+      }
+    }
+
+    .sound-card.card-revealed {
+      opacity: 0.95;
+    }
+
+    /* Card Header */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--border-width) dashed var(--border-color);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .card-header {
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .card-number {
+      background-color: var(--color-black);
+      color: var(--color-white);
+      font-size: 14px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    @media (min-width: 768px) {
+      .card-number {
+        font-size: 16px;
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+    }
+
+    .card-status {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border: 2px solid var(--border-color);
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 768px) {
+      .card-status {
+        font-size: 15px;
+        padding: 6px 12px;
+        border-radius: 8px;
+      }
+    }
+
+    .status-mystery {
+      background-color: var(--color-pink);
+      color: var(--color-black);
+    }
+
+    .status-revealed {
+      background-color: var(--color-green);
+      color: var(--color-black);
+    }
+
+    /* Mystery Symbol / Speaker Area */
+    .card-visual-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 20px 0;
+      justify-content: center;
+      flex-grow: 1;
+    }
+
+    @media (min-width: 768px) {
+      .card-visual-area {
+        padding: 10px 0 24px 0;
+      }
+    }
+
+    .mystery-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background-color: var(--color-white);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 5px 5px 0px 0px var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      user-select: none;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .mystery-circle {
+        width: 140px;
+        height: 140px;
+        box-shadow: 6px 6px 0px 0px var(--border-color);
+        font-size: 64px;
+        margin-bottom: 24px;
+      }
+    }
+
+    .mystery-circle.revealed-bg {
+      background-color: var(--color-green);
+      animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* Hear Sound Button */
+    .play-btn {
+      width: 100%;
+      max-width: 190px;
+      background-color: var(--color-yellow);
+      color: var(--color-black);
+      padding: 12px 16px;
+      font-size: 16px;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 12px;
+      height: 52px;
+    }
+
+    @media (min-width: 768px) {
+      .play-btn {
+        max-width: 220px;
+        padding: 14px 20px;
+        font-size: 18px;
+        border-radius: 14px;
+        height: 60px;
+      }
+    }
+
+    .play-btn.playing {
+      background-color: var(--color-green);
+      animation: pulse 1s infinite alternate;
+    }
+
+    /* Sound wave animation inside button */
+    .sound-wave-container {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .sound-wave-container {
+        gap: 4px;
+        height: 28px;
+      }
+    }
+
+    .wave-bar {
+      width: 4px;
+      background-color: var(--color-black);
+      border-radius: 2px;
+      animation: sound-wave 0.5s ease-in-out infinite;
+    }
+
+    @media (min-width: 768px) {
+      .wave-bar {
+        width: 5px;
+      }
+    }
+
+    .wave-bar:nth-child(1) { animation-delay: 0.1s; height: 10px; }
+    .wave-bar:nth-child(2) { animation-delay: 0.3s; height: 18px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 14px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.4s; height: 8px; }
+
+    @media (min-width: 768px) {
+      .wave-bar:nth-child(1) { height: 12px; }
+      .wave-bar:nth-child(2) { height: 22px; }
+      .wave-bar:nth-child(3) { height: 16px; }
+      .wave-bar:nth-child(4) { height: 10px; }
+    }
+
+    /* --- GUESSING AREA --- */
+    .guessing-area {
+      border-top: var(--border-width) solid var(--border-color);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .guessing-area {
+        padding-top: 24px;
+        gap: 16px;
+      }
+    }
+
+    /* The prompt block urging students to think/announce their guess */
+    .guess-prompt-box {
+      background-color: var(--color-white);
+      border: 3px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .guess-prompt-box {
+        border-radius: 16px;
+        padding: 18px 14px;
+        gap: 6px;
+      }
+    }
+
+    .guess-bubble-icon {
+      font-size: 30px;
+      margin-bottom: 2px;
+      animation: bounce-short 1s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+
+    @media (min-width: 768px) {
+      .guess-bubble-icon {
+        font-size: 36px;
+      }
+    }
+
+    .guess-instruction {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    @media (min-width: 768px) {
+      .guess-instruction {
+        font-size: 18px;
+      }
+    }
+
+    .guess-subinstruction {
+      font-size: 12px;
+      font-weight: 600;
+      color: #555555;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 768px) {
+      .guess-subinstruction {
+        font-size: 14px;
+      }
+    }
+
+    /* Action button to check the answer */
+    .reveal-action-btn {
+      width: 100%;
+      background-color: var(--color-green);
+      color: var(--color-black);
+      padding: 12px 20px;
+      font-size: 18px;
+      font-weight: 900;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 768px) {
+      .reveal-action-btn {
+        padding: 16px 24px;
+        font-size: 20px;
+        border-radius: 14px;
+      }
+    }
+
+    @media (hover: hover) {
+      .reveal-action-btn:hover {
+        background-color: #00e6b8;
+      }
+    }
+
+    /* Revealed Display box */
+    .revealed-box {
+      background-color: var(--color-white);
+      border: 3px solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 12px;
+      padding: 18px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      animation: pop 0.4s ease-out;
+      min-height: 130px;
+    }
+
+    @media (min-width: 768px) {
+      .revealed-box {
+        border-radius: 16px;
+        padding: 24px 16px;
+        min-height: 160px;
+      }
+    }
+
+    .revealed-box-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #777777;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    @media (min-width: 768px) {
+      .revealed-box-title {
+        font-size: 14px;
+      }
+    }
+
+    .revealed-box-name {
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .revealed-box-name {
+        font-size: 32px;
+      }
+    }
+
+    .hide-again-btn {
+      background: none;
+      border: none;
+      color: #888888;
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 12px;
+      padding: 8px 16px; /* Tap target padding */
+      display: inline-block;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* --- STICKER BOOK SECTION --- */
+    .sticker-section {
+      background-color: var(--color-white);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+      padding: 24px;
+    }
+
+    .sticker-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-bottom: var(--border-width) solid var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .sticker-header {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    .sticker-title-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .sticker-title-area {
+        text-align: left;
+      }
+    }
+
+    .sticker-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .sticker-subtitle {
+      font-size: 14px;
+      font-weight: 600;
+      color: #555555;
+      margin-top: 4px;
+    }
+
+    .sticker-badge-counter {
+      background-color: var(--color-yellow);
+      border: 3px solid var(--border-color);
+      padding: 8px 16px;
+      font-weight: 900;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 480px) {
+      .sticker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 768px) {
+      .sticker-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .sticker-slot {
+      border: 3px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      aspect-ratio: 1;
+    }
+
+    .sticker-locked {
+      background-color: #e5e7eb;
+      border-style: dashed;
+      opacity: 0.5;
+    }
+
+    .sticker-unlocked {
+      transform: scale(1.05);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+    }
+
+    .sticker-emoji-container {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .sticker-text {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-top: 8px;
+      line-height: 1.2;
+    }
+
+    /* --- CONGRATULATIONS OVERLAY (VICTORY MODAL) --- */
+    .victory-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .victory-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .victory-card {
+      background-color: var(--color-green);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0px 0px var(--border-color);
+      width: 100%;
+      max-width: 500px;
+      padding: 40px 24px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.8);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .victory-overlay.active .victory-card {
+      transform: scale(1);
+    }
+
+    .victory-crown-badge {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--color-yellow);
+      border: 3px solid var(--border-color);
+      box-shadow: 3px 3px 0px 0px var(--border-color);
+      font-size: 16px;
+      font-weight: 900;
+      padding: 6px 20px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .victory-trophy {
+      font-size: 76px;
+      margin: 15px 0;
+      display: inline-block;
+    }
+
+    .victory-title {
+      font-family: 'Lexend', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .victory-description {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111111;
+      margin-bottom: 25px;
+      line-height: 1.4;
+    }
+
+    .restart-btn {
+      width: 100%;
+      background-color: var(--color-yellow);
+      color: var(--color-black);
+      font-size: 18px;
+      font-weight: 900;
+      padding: 16px 28px;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 8px;
+    }
+
+    /* Canvas for confetti */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer-badge {
+      background-color: var(--color-black);
+      color: var(--color-white);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      display: inline-block;
+      border: 2px solid var(--border-color);
+      letter-spacing: 0.5px;
+    }
+
+    /* --- ANIMATION DEFINITIONS --- */
+    @keyframes sound-wave {
+      0%, 100% { height: 10px; }
+      50% { height: 24px; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.03); }
+    }
+
+    @keyframes wobble-anim {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    .wobble-element {
+      animation: wobble-anim 3s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    @keyframes bounce-short {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes shake-anim {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .card-shake {
+      animation: shake-anim 0.4s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.3); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .float-item {
+      animation: bounce 2s ease-in-out infinite alternate;
+    }
+
+    /* SVG icon styles */
+    .svg-icon {
+      width: 20px;
+      height: 20px;
+      vertical-align: middle;
+      stroke-width: 3px;
+    }
+
+    .svg-icon-lg {
+      width: 24px;
+      height: 24px;
+      vertical-align: middle;
+      stroke-width: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Layer -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="game-container">
+    
+    <!-- HEADER -->
+    <header>
+      <div class="header-text">
+        <span class="header-badge">GRADE 1 LISTENING GAME 👂</span>
+        <h1 class="header-title">What's That Sound?</h1>
+        <p class="header-subtitle">Listen to the mystery sound, make your guess, and reveal the answer!</p>
+      </div>
+
+      <div class="header-controls">
+        <!-- Voice Assist Button -->
+        <button id="help-btn" class="neo-btn help-btn" onclick="readInstructions()">
+          <!-- SVG HelpCircle -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>HELP ME READ!</span>
+        </button>
+
+        <!-- Solved Counter -->
+        <div class="score-badge">
+          <!-- SVG Star -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" class="svg-icon-lg" style="color: black;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>REVEALED:</span>
+          <span class="score-number"><span id="score-val">0</span>/10</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN SOUND CARDS GRID -->
+    <main class="cards-grid" id="game-cards-grid"></main>
+
+    <!-- STICKER BOOK SECTION -->
+    <section class="sticker-section">
+      <div class="sticker-header">
+        <div class="sticker-title-area">
+          <!-- SVG Award -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" style="color: var(--color-pink);"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+          <div>
+            <h2 class="sticker-title">Your Sticker Book</h2>
+            <p class="sticker-subtitle">Unlock badges by guessing the correct sound! Can you collect all 10?</p>
+          </div>
+        </div>
+        <div class="sticker-badge-counter">
+          ⭐ UNLOCKED: <span id="sticker-score-val">0</span> / 10
+        </div>
+      </div>
+
+      <div class="sticker-grid" id="sticker-book-grid"></div>
+    </section>
+
+    <!-- VICTORY SCREEN OVERLAY -->
+    <div class="victory-overlay" id="victory-modal">
+      <div class="victory-card">
+        <div class="victory-crown-badge">
+          <span>✨ CHAMPION LISTENER! ✨</span>
+        </div>
+        <div class="victory-trophy float-item">🏆</div>
+        <h2 class="victory-title">A PERFECT SCORE!</h2>
+        <p class="victory-description">
+          Super listening skills! You discovered all 10 secret sounds and unlocked all the badges in your Sticker Book! 🎉
+        </p>
+        <button class="neo-btn restart-btn" onclick="restartGame()">
+          <!-- SVG RotateCcw -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon" style="stroke-width: 4px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+          <span>PLAY AGAIN!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p class="footer-badge">🌈 Designed for fun classroom listening games</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // --- 10 COMPILED ITEMS DATA ---
+    const soundItems = [
+      {
+        id: 1,
+        name: 'Dog',
+        emoji: '🐶',
+        soundFile: 'Dog Sound.mp3',
+        sticker: '🏅 Playful Pup',
+        stickerColor: '#fde047', // soft yellow-300
+        bgTheme: '#ffe6e6' // soft pink-red
+      },
+      {
+        id: 2,
+        name: 'Cat',
+        emoji: '🐱',
+        soundFile: 'Cat Sound.mp3',
+        sticker: '🎨 Cozy Cat',
+        stickerColor: '#f472b6', // soft pink-400
+        bgTheme: '#e6f9ff' // soft blue
+      },
+      {
+        id: 3,
+        name: 'Cow',
+        emoji: '🐮',
+        soundFile: 'Cow Sound.mp3',
+        sticker: '🥛 Super Moo',
+        stickerColor: '#6ee7b7', // soft emerald-300
+        bgTheme: '#f5e6ff' // soft purple
+      },
+      {
+        id: 4,
+        name: 'Duck',
+        emoji: '🦆',
+        soundFile: 'Duck Sound.mp3',
+        sticker: '🌊 Splash Duck',
+        stickerColor: '#67e8f9', // soft cyan-300
+        bgTheme: '#e6fff2' // soft green
+      },
+      {
+        id: 5,
+        name: 'Frog',
+        emoji: '🐸',
+        soundFile: 'Frog Sound.mp3',
+        sticker: '🍀 Lilypad Leap',
+        stickerColor: '#4ade80', // soft green-400
+        bgTheme: '#fffbe6' // soft yellow
+      },
+      {
+        id: 6,
+        name: 'Bee',
+        emoji: '🐝',
+        soundFile: 'Bee Sound.mp3',
+        sticker: '🍯 Busy Bee',
+        stickerColor: '#fcd34d', // soft amber-300
+        bgTheme: '#ffe6f0' // soft pink
+      },
+      {
+        id: 7,
+        name: 'Car Horn',
+        emoji: '🚗',
+        soundFile: 'Car Horn Sound.mp3',
+        sticker: '⚡ Fast Racer',
+        stickerColor: '#f87171', // soft red-400
+        bgTheme: '#ebf4ff' // soft cyan-blue
+      },
+      {
+        id: 8,
+        name: 'Train',
+        emoji: '🚂',
+        soundFile: 'Train Sound.mp3',
+        sticker: '🎫 Golden Ticket',
+        stickerColor: '#c084fc', // soft purple-400
+        bgTheme: '#f0fff0' // honeydew
+      },
+      {
+        id: 9,
+        name: 'Clock',
+        emoji: '⏰',
+        soundFile: 'Clock Tick Sound.mp3',
+        sticker: '⏳ Time Master',
+        stickerColor: '#fb923c', // soft orange-400
+        bgTheme: '#fff0f5' // lavender blush
+      },
+      {
+        id: 10,
+        name: 'Telephone',
+        emoji: '☎️',
+        soundFile: 'Telephone Ring Sound.mp3',
+        sticker: '📞 Chatty Bell',
+        stickerColor: '#38bdf8', // soft sky-400
+        bgTheme: '#f0ffff' // azure
+      }
+    ];
+
+    // Create a copy ordered by original ID for the sticker book
+    const originalOrderedItems = [...soundItems].sort((a, b) => a.id - b.id);
+
+    // --- SOUND EFFECTS UTILITY (Web Audio API synth feedback) ---
+    class SoundFX {
+      constructor() {
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playSuccess() {
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          // Simple ascending major chord chime C4 -> E4 -> G4 -> C5
+          const notes = [261.63, 329.63, 392.00, 523.25];
+          notes.forEach((f, index) => {
+            const start = now + index * 0.08;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, start);
+            
+            gain.gain.setValueAtTime(0, start);
+            gain.gain.linearRampToValueAtTime(0.6, start + 0.03); // Louder chime (0.6 instead of 0.15)
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
+            
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.35);
+          });
+        } catch (e) {
+          console.error("Synth success chime failed:", e);
+        }
+      }
+    }
+
+    const sfx = new SoundFX();
+
+    // --- GAME ENGINE VARIABLES ---
+    let shuffledItems = [];
+    let gameState = {};
+    let currentAudio = null;
+    let currentPlayingId = null;
+    let helpSpeakerActive = false;
+    let totalScore = 0;
+
+    // --- INITIALIZE GAME ---
+    function initGame() {
+      // Clear audio references
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      currentPlayingId = null;
+      totalScore = 0;
+      
+      updateScoreUI();
+
+      // Shuffle items for the gameplay cards
+      shuffledItems = [...soundItems].sort(() => 0.5 - Math.random());
+      
+      // Setup game state dictionary
+      gameState = {};
+      shuffledItems.forEach(item => {
+        gameState[item.id] = {
+          guessed: false,
+          playing: false
+        };
+      });
+
+      // Generate Card HTML Grid
+      renderCards();
+      
+      // Render clean Sticker Book
+      renderStickerBook();
+    }
+
+    // --- RENDER GAME SOUND CARDS ---
+    function renderCards() {
+      const grid = document.getElementById('game-cards-grid');
+      grid.innerHTML = '';
+
+      shuffledItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.id = `card-${item.id}`;
+        card.className = `sound-card neo-border neo-shadow-lg`;
+        card.style.backgroundColor = item.bgTheme;
+
+        // Card Header Block
+        const headerHTML = `
+          <div class="card-header">
+            <span class="card-number">SOUND #${index + 1}</span>
+            <span class="card-status status-mystery" id="status-${item.id}">MYSTERY 🤫</span>
+          </div>
+        `;
+
+        // Card Visual Area (Circle containing ? or Emoji)
+        const visualHTML = `
+          <div class="card-visual-area">
+            <div class="mystery-circle wobble-element" id="mystery-${item.id}">
+              <span id="emoji-display-${item.id}">?</span>
+            </div>
+            
+            <button class="neo-btn play-btn" id="play-btn-${item.id}" onclick="triggerPlay(${item.id}, '${item.soundFile}')">
+              <!-- SVG Play/Speaker -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" id="play-icon-${item.id}"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+              <span id="play-text-${item.id}">HEAR SOUND</span>
+            </button>
+          </div>
+        `;
+
+        // Action guessing block with instructions and a big REVEAL button
+        const guessingHTML = `
+          <div class="guessing-area" id="guessing-area-${item.id}">
+            <div class="guess-prompt-box">
+              <span class="guess-bubble-icon">💭</span>
+              <p class="guess-instruction">What's your guess?</p>
+              <p class="guess-subinstruction">Tell your class or teacher, then tap below!</p>
+            </div>
+            
+            <button class="neo-btn reveal-action-btn" id="reveal-btn-${item.id}" onclick="revealCard(${item.id})">
+              <!-- SVG Eye -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" style="stroke-width: 4px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>REVEAL ANSWER 🤫</span>
+            </button>
+          </div>
+          
+          <div class="revealed-box" id="revealed-box-${item.id}" style="display: none;">
+            <span class="revealed-box-title">It was...</span>
+            <p class="revealed-box-name">${item.emoji} ${item.name}</p>
+            <button class="hide-again-btn" onclick="hideCardAgain(${item.id})">Hide answer again</button>
+          </div>
+        `;
+
+        card.innerHTML = headerHTML + visualHTML + guessingHTML;
+        grid.appendChild(card);
+      });
+    }
+
+    // --- RENDER STICKER BOOK BADGES ---
+    function renderStickerBook() {
+      const grid = document.getElementById('sticker-book-grid');
+      grid.innerHTML = '';
+
+      originalOrderedItems.forEach((item, index) => {
+        const slot = document.createElement('div');
+        slot.id = `sticker-slot-${item.id}`;
+        slot.className = 'sticker-slot sticker-locked';
+        slot.innerHTML = `
+          <div class="sticker-emoji-container">
+            <span class="sticker-emoji">🔒</span>
+          </div>
+          <span class="sticker-text">Badge ${index + 1}</span>
+        `;
+        grid.appendChild(slot);
+      });
+    }
+
+    // --- UNLOCK A STICKER BADGE ---
+    function unlockSticker(itemId) {
+      const slot = document.getElementById(`sticker-slot-${itemId}`);
+      if (!slot) return;
+
+      const item = soundItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      slot.className = 'sticker-slot sticker-unlocked';
+      slot.style.backgroundColor = item.stickerColor;
+      slot.innerHTML = `
+        <div class="sticker-emoji-container animate-pop">
+          <span class="sticker-emoji">${item.emoji}</span>
+        </div>
+        <span class="sticker-text">${item.sticker}</span>
+      `;
+    }
+
+    // --- LOCK A STICKER BADGE AGAIN ---
+    function lockSticker(itemId) {
+      const slot = document.getElementById(`sticker-slot-${itemId}`);
+      if (!slot) return;
+
+      const index = originalOrderedItems.findIndex(i => i.id === itemId);
+
+      slot.className = 'sticker-slot sticker-locked';
+      slot.style.backgroundColor = '';
+      slot.innerHTML = `
+        <div class="sticker-emoji-container">
+          <span class="sticker-emoji">🔒</span>
+        </div>
+        <span class="sticker-text">Badge ${index + 1}</span>
+      `;
+    }
+
+    // --- PLAY / PAUSE MYSTERY SOUND ---
+    function triggerPlay(id, soundFile) {
+      // If clicking already playing sound, stop it
+      if (currentPlayingId === id && currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        setPlayingStateUI(id, false);
+        currentAudio = null;
+        currentPlayingId = null;
+        return;
+      }
+
+      // Stop any other currently playing sound
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        if (currentPlayingId) {
+          setPlayingStateUI(currentPlayingId, false);
+        }
+      }
+
+      // Initialize and play new sound
+      const audio = new Audio(soundFile);
+      audio.volume = 1.0; // Guarantee maximum volume
+      
+      // If we are served over HTTP (not file://), we can safely amplify it using Web Audio API!
+      if (window.location.protocol !== 'file:') {
+        try {
+          sfx.init();
+          const source = sfx.ctx.createMediaElementSource(audio);
+          const gainNode = sfx.ctx.createGain();
+          gainNode.gain.value = 2.0; // Double the volume output (200%)
+          source.connect(gainNode);
+          gainNode.connect(sfx.ctx.destination);
+        } catch (e) {
+          console.warn("Web Audio API amplification failed, falling back to direct playback:", e);
+        }
+      }
+      
+      currentAudio = audio;
+      currentPlayingId = id;
+      setPlayingStateUI(id, true);
+
+      audio.play().catch(err => {
+        console.error("Audio playback error (waiting for user interaction):", err);
+        setPlayingStateUI(id, false);
+        currentAudio = null;
+        currentPlayingId = null;
+      });
+
+      audio.onended = () => {
+        setPlayingStateUI(id, false);
+        currentAudio = null;
+        currentPlayingId = null;
+      };
+    }
+
+    // Update UI Elements during Play/Pause
+    function setPlayingStateUI(id, isPlaying) {
+      const btn = document.getElementById(`play-btn-${id}`);
+      const text = document.getElementById(`play-text-${id}`);
+      const iconContainer = document.getElementById(`play-icon-${id}`);
+
+      if (!btn) return;
+
+      if (isPlaying) {
+        btn.classList.add('playing');
+        text.innerText = 'PLAYING...';
+        // Insert soundwave visualizer SVG/HTML
+        iconContainer.outerHTML = `
+          <div class="sound-wave-container" id="play-icon-${id}">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+        `;
+      } else {
+        btn.classList.remove('playing');
+        text.innerText = 'HEAR SOUND';
+        // Revert to static speaker icon
+        const currentIcon = document.getElementById(`play-icon-${id}`);
+        if (currentIcon) {
+          currentIcon.outerHTML = `
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" id="play-icon-${id}"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          `;
+        }
+      }
+    }
+
+    // --- REVEAL ANSWER ---
+    function revealCard(itemId) {
+      const state = gameState[itemId];
+      if (state.guessed) return; // Already solved!
+      state.guessed = true;
+
+      // Play victory chime
+      sfx.playSuccess();
+
+      // Update Card Visuals
+      const card = document.getElementById(`card-${itemId}`);
+      card.classList.add('card-revealed');
+      
+      const status = document.getElementById(`status-${itemId}`);
+      status.innerText = 'REVEALED 🎉';
+      status.className = 'card-status status-revealed';
+
+      // Update mystery circle to display matching animal/object emoji
+      const mystery = document.getElementById(`mystery-${itemId}`);
+      mystery.classList.remove('wobble-element');
+      mystery.classList.add('revealed-bg');
+      
+      const item = soundItems.find(i => i.id === itemId);
+      const emojiDisplay = document.getElementById(`emoji-display-${itemId}`);
+      emojiDisplay.innerText = item.emoji;
+
+      // Hide guessing area, show clean revealed info box
+      const guessingArea = document.getElementById(`guessing-area-${itemId}`);
+      const revealedBox = document.getElementById(`revealed-box-${itemId}`);
+      if (guessingArea) guessingArea.style.display = 'none';
+      if (revealedBox) revealedBox.style.display = 'flex';
+
+      // Increment score
+      totalScore++;
+      updateScoreUI();
+      
+      // Unlock badge in sticker book
+      unlockSticker(itemId);
+
+      // Check if all 10 cards solved
+      if (totalScore === 10) {
+        setTimeout(() => {
+          showVictoryModal();
+        }, 1200);
+      }
+    }
+
+    // --- HIDE ANSWER AGAIN ---
+    function hideCardAgain(itemId) {
+      const state = gameState[itemId];
+      state.guessed = false;
+
+      // Re-enable/re-render card to reset guessing choices
+      const card = document.getElementById(`card-${itemId}`);
+      card.classList.remove('card-revealed');
+
+      const status = document.getElementById(`status-${itemId}`);
+      status.innerText = 'MYSTERY 🤫';
+      status.className = 'card-status status-mystery';
+
+      const mystery = document.getElementById(`mystery-${itemId}`);
+      mystery.classList.add('wobble-element');
+      mystery.classList.remove('revealed-bg');
+
+      const emojiDisplay = document.getElementById(`emoji-display-${itemId}`);
+      emojiDisplay.innerText = '?';
+
+      const guessingArea = document.getElementById(`guessing-area-${itemId}`);
+      const revealedBox = document.getElementById(`revealed-box-${itemId}`);
+      if (guessingArea) guessingArea.style.display = 'flex';
+      if (revealedBox) revealedBox.style.display = 'none';
+
+      // Decrease score
+      totalScore = Math.max(0, totalScore - 1);
+      updateScoreUI();
+
+      // Lock badge back
+      lockSticker(itemId);
+    }
+
+    // --- UPDATE SCORE & STAMP COUNTER ---
+    function updateScoreUI() {
+      document.getElementById('score-val').innerText = totalScore;
+      document.getElementById('sticker-score-val').innerText = totalScore;
+    }
+
+    // --- READ INSTRUCTIONS OUT LOUD (SpeechSynthesis) ---
+    function readInstructions() {
+      if ('speechSynthesis' in window) {
+        // Cancel currently active speech
+        window.speechSynthesis.cancel();
+        
+        const btn = document.getElementById('help-btn');
+        btn.classList.add('reading-active');
+        helpSpeakerActive = true;
+        
+        // Wait 50ms before calling speak to give iOS Safari time to process cancel()
+        setTimeout(() => {
+          const utterance = new SpeechSynthesisUtterance(
+            "Hi friends! Press the big yellow buttons to hear a mystery sound. Think about what makes the sound, tell your class or teacher your guess, and then tap Reveal Answer to see if you got it right! Can you unlock all ten badges?"
+          );
+          utterance.volume = 1.0; // Force maximum speech volume
+          utterance.pitch = 1.35; // Cute child-friendly pitch
+          utterance.rate = 0.85;  // Clear, slow rate
+          
+          utterance.onend = () => {
+            btn.classList.remove('reading-active');
+            helpSpeakerActive = false;
+          };
+
+          utterance.onerror = () => {
+            btn.classList.remove('reading-active');
+            helpSpeakerActive = false;
+          };
+
+          window.speechSynthesis.speak(utterance);
+        }, 50);
+      } else {
+        alert("Oh no! Your device does not support reading out loud. Ask a teacher for help!");
+      }
+    }
+
+    // --- VICTORY CELEBRATION MODAL ---
+    function showVictoryModal() {
+      const modal = document.getElementById('victory-modal');
+      modal.classList.add('active');
+      
+      // Stop currently playing card sound
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if (currentPlayingId) {
+        setPlayingStateUI(currentPlayingId, false);
+        currentPlayingId = null;
+      }
+
+      // Launch Confetti
+      startConfetti();
+    }
+
+    // --- RESTART GAME ---
+    function restartGame() {
+      const modal = document.getElementById('victory-modal');
+      modal.classList.remove('active');
+      stopConfetti();
+      initGame();
+    }
+
+    // --- CANVAS CONFETTI ENGINE ---
+    let confettiActive = false;
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.style.display = 'block';
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      confettiActive = true;
+      confettiParticles = [];
+      const colors = ['#fde047', '#ff53cd', '#00ffcc', '#c084fc', '#f87171', '#38bdf8'];
+
+      // Generate particles
+      for (let i = 0; i < 150; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          r: Math.random() * 8 + 4,
+          d: Math.random() * canvas.height,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 5,
+          tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+          tiltAngle: 0
+        });
+      }
+
+      function updateConfetti() {
+        if (!confettiActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let stillFalling = false;
+        confettiParticles.forEach((p, idx) => {
+          p.tiltAngle += p.tiltAngleIncremental;
+          p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+          p.x += Math.sin(p.tiltAngle);
+          p.tilt = Math.sin(p.tiltAngle - idx / 3) * 15;
+
+          if (p.y < canvas.height) {
+            stillFalling = true;
+          }
+
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.stroke();
+        });
+
+        if (stillFalling) {
+          confettiAnimationId = requestAnimationFrame(updateConfetti);
+        } else {
+          stopConfetti();
+        }
+      }
+
+      updateConfetti();
+    }
+
+    function stopConfetti() {
+      confettiActive = false;
+      if (confettiAnimationId) {
+        cancelAnimationFrame(confettiAnimationId);
+        confettiAnimationId = null;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      canvas.style.display = 'none';
+    }
+
+    // Handle canvas resizing
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas && canvas.style.display === 'block') {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    // --- GAME LAUNCH ---
+    window.onload = () => {
+      initGame();
+    };
+  </script>
+</body>
+</html>
