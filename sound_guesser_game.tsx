@@ -299,7 +299,7 @@ export function App() {
     <div className="neo-bg min-h-screen pb-12 px-4 md:px-8">
       <style>{customStyles}</style>
 
-      <div className="max-w-5xl mx-auto flex flex-col gap-6 pt-6">
+      <div className="max-w-6xl mx-auto flex flex-col gap-6 pt-6">
         
         {/* HEADER */}
         <header className="bg-[#fcf800] neo-border neo-shadow p-5 md:p-6 flex flex-col md:flex-row justify-between items-center gap-4 rounded-xl">
@@ -312,7 +312,7 @@ export function App() {
                 LARGE SCREEN 📺
               </span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-black text-black uppercase leading-tight">
+            <h1 className="text-3xl md:text-5xl font-black text-black uppercase leading-tight">
               What's That Sound?
             </h1>
           </div>
@@ -349,23 +349,23 @@ export function App() {
         {/* PRESENTER FLASHCARD STAGE */}
         <main className="flex flex-col items-center gap-6">
           
-          <div className="w-full flashcard-3d-wrapper min-h-[460px] md:min-h-[500px]">
+          <div className="w-full flashcard-3d-wrapper min-h-[560px] md:min-h-[680px]">
             <div className={`flashcard-inner ${currentItemState.guessed ? 'is-flipped' : ''}`}>
               
               {/* CARD FRONT */}
-              <div className={`flashcard-face absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-10 rounded-3xl flex flex-col justify-between items-center ${currentItem.bgTheme}`}>
+              <div className={`flashcard-face absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-12 rounded-3xl flex flex-col justify-between items-center ${currentItem.bgTheme}`}>
                 
                 <div className="w-full flex justify-between items-center pb-4 border-b-4 border-dashed border-black">
-                  <span className="bg-black text-white text-sm md:text-base font-black px-4 py-1.5 neo-border">
+                  <span className="bg-black text-white text-base md:text-xl font-black px-4 py-2 neo-border">
                     CARD {currentIndex + 1} OF {items.length}
                   </span>
-                  <span className="bg-[#fcf800] text-black text-xs md:text-sm font-black px-4 py-1.5 neo-border uppercase">
+                  <span className="bg-[#fcf800] text-black text-sm md:text-lg font-black px-4 py-2 neo-border uppercase">
                     {currentItem.category}
                   </span>
                 </div>
 
                 <div className="flex flex-col items-center justify-center gap-6 my-auto">
-                  <div className={`w-36 h-36 md:w-44 md:h-44 rounded-full bg-white neo-border neo-shadow flex items-center justify-center text-7xl md:text-8xl font-black ${
+                  <div className={`w-44 h-44 md:w-60 md:h-60 rounded-full bg-white neo-border neo-shadow flex items-center justify-center text-8xl md:text-9xl font-black ${
                     currentItemState.playing ? 'bg-[#00ffcc] animate-pulse' : 'wobble-element'
                   }`}>
                     ?
@@ -373,18 +373,18 @@ export function App() {
 
                   <button
                     onClick={() => triggerSound(currentItem.id, currentItem.soundFile)}
-                    className={`w-full max-w-md py-4 md:py-5 px-6 text-xl md:text-2xl font-black text-black neo-border neo-shadow neo-button-hover flex items-center justify-center gap-3 uppercase ${
+                    className={`w-full max-w-xl py-5 md:py-6 px-8 text-2xl md:text-3xl font-black text-black neo-border neo-shadow neo-button-hover flex items-center justify-center gap-4 uppercase ${
                       currentItemState.playing ? 'bg-[#00ffcc]' : 'bg-[#fcf800]'
                     }`}
                   >
                     {currentItemState.playing ? (
-                      <div className="flex items-end gap-1.5 h-7">
-                        <div className="w-1.5 bg-black wave-bar" style={{ animationDelay: '0.1s' }}></div>
-                        <div className="w-1.5 bg-black wave-bar" style={{ animationDelay: '0.3s' }}></div>
-                        <div className="w-1.5 bg-black wave-bar" style={{ animationDelay: '0.2s' }}></div>
+                      <div className="flex items-end gap-1.5 h-8">
+                        <div className="w-2 bg-black wave-bar" style={{ animationDelay: '0.1s' }}></div>
+                        <div className="w-2 bg-black wave-bar" style={{ animationDelay: '0.3s' }}></div>
+                        <div className="w-2 bg-black wave-bar" style={{ animationDelay: '0.2s' }}></div>
                       </div>
                     ) : (
-                      <Volume2 className="w-7 h-7" />
+                      <Volume2 className="w-8 h-8 md:w-9 md:h-9" />
                     )}
                     <span>{currentItemState.playing ? 'PLAYING...' : 'HEAR SOUND 🔊'}</span>
                   </button>
@@ -392,52 +392,52 @@ export function App() {
 
                 <button
                   onClick={() => revealCard(currentItem.id)}
-                  className="w-full max-w-md py-4 px-6 text-xl md:text-2xl font-black text-black bg-[#00ffcc] neo-border neo-shadow neo-button-hover flex items-center justify-center gap-3 uppercase"
+                  className="w-full max-w-xl py-5 px-8 text-2xl md:text-3xl font-black text-black bg-[#00ffcc] neo-border neo-shadow neo-button-hover flex items-center justify-center gap-4 uppercase"
                 >
-                  <Eye className="w-7 h-7 stroke-[3px]" />
+                  <Eye className="w-8 h-8 md:w-9 md:h-9 stroke-[3px]" />
                   <span>REVEAL ANSWER 🤫</span>
                 </button>
 
               </div>
 
               {/* CARD BACK */}
-              <div className={`flashcard-face flashcard-back absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-10 rounded-3xl flex flex-col justify-between items-center bg-white ${currentItem.bgTheme}`}>
+              <div className={`flashcard-face flashcard-back absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-12 rounded-3xl flex flex-col justify-between items-center bg-white ${currentItem.bgTheme}`}>
                 
                 <div className="w-full flex justify-between items-center pb-4 border-b-4 border-dashed border-black">
-                  <span className="bg-black text-white text-sm md:text-base font-black px-4 py-1.5 neo-border">
+                  <span className="bg-black text-white text-base md:text-xl font-black px-4 py-2 neo-border">
                     CARD {currentIndex + 1} OF {items.length}
                   </span>
-                  <span className="bg-[#00ffcc] text-black text-xs md:text-sm font-black px-4 py-1.5 neo-border uppercase flex items-center gap-1">
-                    <Check className="w-4 h-4 stroke-[3px]" /> REVEALED
+                  <span className="bg-[#00ffcc] text-black text-sm md:text-lg font-black px-4 py-2 neo-border uppercase flex items-center gap-1">
+                    <Check className="w-5 h-5 stroke-[3px]" /> REVEALED
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center gap-3 my-auto">
-                  <div className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-[#00ffcc] neo-border neo-shadow flex items-center justify-center text-7xl md:text-8xl animate-bounce">
+                <div className="flex flex-col items-center justify-center gap-4 my-auto">
+                  <div className="w-44 h-44 md:w-60 md:h-60 rounded-full bg-[#00ffcc] neo-border neo-shadow flex items-center justify-center text-8xl md:text-9xl animate-bounce">
                     {currentItem.emoji}
                   </div>
 
-                  <h2 className="text-4xl md:text-6xl font-black text-black uppercase">
+                  <h2 className="text-5xl md:text-7xl font-black text-black uppercase">
                     {currentItem.name}
                   </h2>
 
-                  <span className="bg-black text-[#ff53cd] text-lg md:text-2xl font-black px-6 py-2 neo-border tracking-widest uppercase">
+                  <span className="bg-black text-[#ff53cd] text-xl md:text-3xl font-black px-8 py-2.5 neo-border tracking-widest uppercase">
                     {currentItem.soundWord}
                   </span>
                 </div>
 
-                <div className="flex gap-4 w-full max-w-md">
+                <div className="flex gap-4 w-full max-w-xl">
                   <button
                     onClick={() => triggerSound(currentItem.id, currentItem.soundFile)}
-                    className="flex-1 py-3.5 px-4 font-black text-black bg-[#fcf800] neo-border neo-shadow neo-button-hover flex items-center justify-center gap-2 text-lg"
+                    className="flex-1 py-4 px-6 font-black text-black bg-[#fcf800] neo-border neo-shadow neo-button-hover flex items-center justify-center gap-2 text-xl md:text-2xl"
                   >
-                    <Volume2 className="w-6 h-6" />
+                    <Volume2 className="w-7 h-7" />
                     <span>HEAR AGAIN 🔊</span>
                   </button>
 
                   <button
                     onClick={() => hideCard(currentItem.id)}
-                    className="py-3.5 px-4 font-extrabold text-black bg-gray-200 neo-border neo-shadow neo-button-hover text-sm"
+                    className="py-4 px-6 font-extrabold text-black bg-gray-200 neo-border neo-shadow neo-button-hover text-base"
                   >
                     <span>HIDE BACK</span>
                   </button>

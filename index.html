@@ -102,11 +102,11 @@
     /* --- LAYOUT CONTAINER FOR LARGE SCREEN PRESENTATION --- */
     .app-container {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1300px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 24px;
     }
 
     /* --- HEADER BAR --- */
@@ -215,19 +215,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
     }
 
     /* Flashcard 3D Perspective Container */
     .flashcard-wrapper {
       width: 100%;
-      perspective: 1200px;
-      min-height: 480px;
+      perspective: 1400px;
+      min-height: 560px;
     }
 
     @media (min-width: 768px) {
       .flashcard-wrapper {
-        min-height: 520px;
+        min-height: 680px;
       }
     }
 
@@ -235,16 +235,16 @@
     .flashcard {
       width: 100%;
       height: 100%;
-      min-height: 480px;
+      min-height: 560px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-      border-radius: 28px;
+      border-radius: 32px;
     }
 
     @media (min-width: 768px) {
       .flashcard {
-        min-height: 520px;
+        min-height: 680px;
       }
     }
 
@@ -260,9 +260,9 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0px 0px var(--border-color);
-      border-radius: 28px;
-      padding: 28px 24px;
+      box-shadow: 12px 12px 0px 0px var(--border-color);
+      border-radius: 32px;
+      padding: 32px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -272,7 +272,7 @@
 
     @media (min-width: 768px) {
       .card-face {
-        padding: 36px 40px;
+        padding: 44px 50px;
       }
     }
 
@@ -288,37 +288,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 16px;
+      padding-bottom: 20px;
       border-bottom: var(--border-width) dashed var(--border-color);
     }
 
     .card-number-tag {
       background-color: var(--color-black);
       color: var(--color-white);
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 900;
-      padding: 6px 14px;
-      border-radius: 8px;
+      padding: 8px 18px;
+      border-radius: 10px;
       letter-spacing: 0.5px;
     }
 
     @media (min-width: 768px) {
       .card-number-tag {
-        font-size: 18px;
-        padding: 8px 18px;
+        font-size: 22px;
+        padding: 10px 24px;
       }
     }
 
     .card-category-tag {
       background-color: var(--color-yellow);
       color: var(--color-black);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 800;
-      padding: 6px 14px;
+      padding: 8px 18px;
       border: 3px solid var(--border-color);
-      border-radius: 8px;
-      box-shadow: 3px 3px 0px 0px var(--border-color);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0px 0px var(--border-color);
       text-transform: uppercase;
+    }
+
+    @media (min-width: 768px) {
+      .card-category-tag {
+        font-size: 18px;
+        padding: 10px 22px;
+      }
     }
 
     /* Card Central Mystery Area */
@@ -327,23 +334,23 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 24px;
       flex-grow: 1;
       width: 100%;
-      padding: 20px 0;
+      padding: 24px 0;
     }
 
     .mystery-orb {
-      width: 150px;
-      height: 150px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
       background-color: var(--color-white);
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 8px 8px 0px 0px var(--border-color);
+      box-shadow: 10px 10px 0px 0px var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 72px;
+      font-size: 96px;
       font-weight: 900;
       position: relative;
       transition: transform 0.3s ease;
@@ -351,9 +358,9 @@
 
     @media (min-width: 768px) {
       .mystery-orb {
-        width: 180px;
-        height: 180px;
-        font-size: 88px;
+        width: 240px;
+        height: 240px;
+        font-size: 130px;
       }
     }
 
@@ -369,25 +376,26 @@
     /* GIANT HEAR SOUND BUTTON FOR PRESENTER */
     .giant-play-btn {
       width: 100%;
-      max-width: 380px;
+      max-width: 480px;
       background-color: var(--color-yellow);
       color: var(--color-black);
-      padding: 18px 28px;
-      font-size: 22px;
+      padding: 20px 32px;
+      font-size: 24px;
       font-weight: 900;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 6px 6px 0px 0px var(--border-color);
-      border-radius: 16px;
-      height: 72px;
+      box-shadow: 8px 8px 0px 0px var(--border-color);
+      border-radius: 20px;
+      height: 84px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
     @media (min-width: 768px) {
       .giant-play-btn {
-        font-size: 26px;
-        height: 80px;
-        max-width: 440px;
+        font-size: 32px;
+        height: 96px;
+        max-width: 600px;
+        padding: 22px 40px;
       }
     }
 
@@ -400,71 +408,71 @@
     .sound-wave-box {
       display: flex;
       align-items: flex-end;
-      gap: 5px;
-      height: 32px;
+      gap: 6px;
+      height: 38px;
     }
 
     .wave-bar {
-      width: 6px;
+      width: 8px;
       background-color: var(--color-black);
-      border-radius: 3px;
+      border-radius: 4px;
       animation: sound-wave 0.5s ease-in-out infinite;
     }
 
-    .wave-bar:nth-child(1) { animation-delay: 0.1s; height: 14px; }
-    .wave-bar:nth-child(2) { animation-delay: 0.3s; height: 28px; }
-    .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 20px; }
-    .wave-bar:nth-child(4) { animation-delay: 0.4s; height: 12px; }
+    .wave-bar:nth-child(1) { animation-delay: 0.1s; height: 16px; }
+    .wave-bar:nth-child(2) { animation-delay: 0.3s; height: 34px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 24px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.4s; height: 14px; }
 
     /* REVEAL ACTION BUTTON */
     .giant-reveal-btn {
       width: 100%;
-      max-width: 420px;
+      max-width: 520px;
       background-color: var(--color-green);
       color: var(--color-black);
-      padding: 16px 28px;
-      font-size: 22px;
+      padding: 18px 32px;
+      font-size: 24px;
       font-weight: 900;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 6px 6px 0px 0px var(--border-color);
-      border-radius: 16px;
+      box-shadow: 8px 8px 0px 0px var(--border-color);
+      border-radius: 20px;
       text-transform: uppercase;
     }
 
     @media (min-width: 768px) {
       .giant-reveal-btn {
-        font-size: 26px;
-        padding: 20px 32px;
-        max-width: 480px;
+        font-size: 32px;
+        padding: 22px 40px;
+        max-width: 600px;
       }
     }
 
     /* REVEALED CARD BACK CONTENT */
     .revealed-emoji-orb {
-      width: 150px;
-      height: 150px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
       background-color: var(--color-green);
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 8px 8px 0px 0px var(--border-color);
+      box-shadow: 10px 10px 0px 0px var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 80px;
+      font-size: 100px;
       margin-bottom: 10px;
       animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     @media (min-width: 768px) {
       .revealed-emoji-orb {
-        width: 180px;
-        height: 180px;
-        font-size: 100px;
+        width: 240px;
+        height: 240px;
+        font-size: 135px;
       }
     }
 
     .revealed-title {
-      font-size: 40px;
+      font-size: 48px;
       font-weight: 900;
       text-transform: uppercase;
       color: var(--color-black);
@@ -473,25 +481,25 @@
 
     @media (min-width: 768px) {
       .revealed-title {
-        font-size: 54px;
+        font-size: 68px;
       }
     }
 
     .revealed-sound-word {
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 800;
       color: var(--color-pink);
       text-transform: uppercase;
       letter-spacing: 2px;
       background-color: var(--color-black);
-      padding: 6px 20px;
-      border-radius: 10px;
+      padding: 8px 24px;
+      border-radius: 12px;
     }
 
     @media (min-width: 768px) {
       .revealed-sound-word {
-        font-size: 30px;
-        padding: 8px 24px;
+        font-size: 36px;
+        padding: 10px 32px;
       }
     }
 
@@ -499,7 +507,7 @@
       display: flex;
       gap: 16px;
       width: 100%;
-      max-width: 480px;
+      max-width: 600px;
       justify-content: center;
     }
 
@@ -507,23 +515,23 @@
       flex: 2;
       background-color: var(--color-yellow);
       color: var(--color-black);
-      padding: 14px 20px;
-      font-size: 18px;
+      padding: 18px 24px;
+      font-size: 22px;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
-      border-radius: 14px;
+      box-shadow: 6px 6px 0px 0px var(--border-color);
+      border-radius: 16px;
     }
 
     .hide-again-btn {
       flex: 1;
       background-color: #e2e8f0;
       color: var(--color-black);
-      padding: 14px 16px;
-      font-size: 15px;
+      padding: 18px 20px;
+      font-size: 17px;
       font-weight: 800;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
-      border-radius: 14px;
+      box-shadow: 6px 6px 0px 0px var(--border-color);
+      border-radius: 16px;
     }
 
     /* --- PRESENTER NAVIGATION CONTROLS (BOTTOM BAR) --- */
