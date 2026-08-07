@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What's That Sound? - Guessing Game</title>
+  <title>What's That Sound? - Large Screen Flashcard Presentation</title>
   
-  <!-- Google Fonts for Kid-Friendly Brutalism typography -->
+  <!-- Google Fonts for Kid-Friendly Neo-Brutalism typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@400;600;800;900&display=swap" rel="stylesheet">
@@ -28,6 +28,7 @@
       --color-pink: #ff53cd;
       --color-green: #00ffcc;
       --color-purple: #c084fc;
+      --color-orange: #ff9900;
       --shadow-offset: 6px;
       --shadow-offset-lg: 10px;
     }
@@ -35,14 +36,16 @@
     body {
       font-family: 'Fredoka', 'Lexend', sans-serif;
       background-color: var(--bg-cream);
-      background-image: radial-gradient(rgba(0, 0, 0, 0.15) 2px, transparent 2px);
-      background-size: 24px 24px;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.15) 2.5px, transparent 2.5px);
+      background-size: 28px 28px;
       color: var(--color-black);
       min-height: 100vh;
-      padding: 12px; /* Mobile first spacing */
+      padding: 16px;
       overflow-x: hidden;
-      
-      /* Touch optimization for iPads / Safari */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
       -webkit-user-select: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -50,7 +53,7 @@
 
     @media (min-width: 768px) {
       body {
-        padding: 32px;
+        padding: 24px 36px;
       }
     }
 
@@ -73,19 +76,17 @@
 
     .neo-btn {
       cursor: pointer;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
+      font-family: 'Lexend', 'Fredoka', sans-serif;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
       user-select: none;
       -webkit-user-select: none;
-      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Prevent sticky hover effects on iOS touch screens */
     @media (hover: hover) {
       .neo-btn:hover {
         transform: translate(-3px, -3px);
@@ -98,33 +99,26 @@
       box-shadow: 3px 3px 0px 0px var(--border-color);
     }
 
-    /* --- LAYOUT CONTAINERS --- */
-    .game-container {
-      max-width: 1200px;
+    /* --- LAYOUT CONTAINER FOR LARGE SCREEN PRESENTATION --- */
+    .app-container {
+      width: 100%;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 20px; /* Responsive spacing gap */
-      padding-bottom: 40px;
+      gap: 20px;
     }
 
-    @media (min-width: 768px) {
-      .game-container {
-        gap: 30px;
-        padding-bottom: 60px;
-      }
-    }
-
-    /* --- HEADER SECTION --- */
+    /* --- HEADER BAR --- */
     header {
       background-color: var(--color-yellow);
       border: var(--border-width) solid var(--border-color);
       box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
-      padding: 24px;
+      padding: 16px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      position: relative;
+      gap: 16px;
+      border-radius: 16px;
     }
 
     @media (min-width: 768px) {
@@ -132,572 +126,633 @@
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
+        padding: 20px 32px;
       }
     }
 
-    .header-text {
-      text-align: center;
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    @media (min-width: 768px) {
-      .header-text {
-        text-align: left;
-      }
+    .header-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .header-badge {
+    .header-tag {
       background-color: var(--color-black);
       color: var(--color-green);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       text-transform: uppercase;
-      padding: 4px 12px;
-      display: inline-block;
-      margin-bottom: 8px;
+      padding: 4px 10px;
       letter-spacing: 1px;
+      border-radius: 4px;
+    }
+
+    .header-tag-secondary {
+      background-color: var(--color-pink);
+      color: var(--color-black);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
     }
 
     .header-title {
-      font-family: 'Lexend', sans-serif;
       font-size: 32px;
       font-weight: 900;
       line-height: 1.1;
       text-transform: uppercase;
+      letter-spacing: -0.5px;
     }
 
     @media (min-width: 768px) {
       .header-title {
-        font-size: 46px;
+        font-size: 40px;
       }
     }
 
-    .header-subtitle {
-      font-size: 16px;
-      font-weight: 600;
-      color: #333333;
-      margin-top: 6px;
-    }
-
-    .header-controls {
+    .header-tools {
       display: flex;
-      flex-direction: column;
-      gap: 15px;
-      width: 100%;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    @media (min-width: 576px) {
-      .header-controls {
-        flex-direction: row;
-        width: auto;
-      }
-    }
-
-    /* --- SPEECH / HELP BUTTON --- */
-    .help-btn {
-      background-color: var(--color-pink);
+    .tool-btn {
+      background-color: var(--color-white);
       color: var(--color-black);
-      padding: 12px 20px;
-      font-size: 16px;
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
+      padding: 10px 16px;
+      font-size: 14px;
+      border: 3px solid var(--border-color);
+      box-shadow: 3px 3px 0px 0px var(--border-color);
+      border-radius: 10px;
     }
 
-    .help-btn.reading-active {
-      animation: bounce 0.6s ease infinite alternate;
-      background-color: #ff007f;
+    .tool-btn-green {
+      background-color: var(--color-green);
+    }
+
+    .tool-btn-pink {
+      background-color: var(--color-pink);
+    }
+
+    .tool-btn.reading-active {
+      animation: bounce 0.6s infinite alternate;
+      background-color: var(--color-pink);
       color: white;
     }
 
-    /* --- SCORE BAR --- */
-    .score-badge {
-      background-color: var(--color-green);
-      color: var(--color-black);
-      font-size: 18px;
-      font-weight: 900;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
-      min-width: 180px;
-    }
-
-    .score-number {
-      background-color: var(--color-white);
-      border: 3px solid var(--border-color);
-      padding: 2px 8px;
-      font-size: 20px;
-      border-radius: 4px;
-    }
-
-    /* --- MAIN BOARD GRID --- */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 20px;
-      max-width: 1100px;
-      margin: 0 auto;
+    /* --- PRESENTER FLASHCARD STAGE --- */
+    .stage-container {
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Flashcard 3D Perspective Container */
+    .flashcard-wrapper {
+      width: 100%;
+      perspective: 1200px;
+      min-height: 480px;
     }
 
     @media (min-width: 768px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 32px;
+      .flashcard-wrapper {
+        min-height: 520px;
       }
     }
 
-    /* --- INDIVIDUAL CARDS --- */
-    .sound-card {
+    /* The actual Card Element that flips */
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      border-radius: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .flashcard {
+        min-height: 520px;
+      }
+    }
+
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    /* Front and Back Card Faces */
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
-      border-radius: 24px;
-      padding: 24px 20px; /* Mobile first padding */
+      box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0px 0px var(--border-color);
+      border-radius: 28px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
-      position: relative;
+      align-items: center;
       background-color: var(--color-white);
-      min-height: 420px;
     }
 
     @media (min-width: 768px) {
-      .sound-card {
-        padding: 36px 30px;
-        min-height: 480px;
+      .card-face {
+        padding: 36px 40px;
       }
     }
 
-    .sound-card.card-revealed {
-      opacity: 0.95;
+    /* Back Face Rotated 180deg */
+    .card-back {
+      transform: rotateY(180deg);
+      background-color: #ffffff;
     }
 
-    /* Card Header */
-    .card-header {
+    /* Card Top Information Bar */
+    .card-top-bar {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 16px;
       border-bottom: var(--border-width) dashed var(--border-color);
-      padding-bottom: 14px;
-      margin-bottom: 18px;
     }
 
-    @media (min-width: 768px) {
-      .card-header {
-        padding-bottom: 16px;
-        margin-bottom: 24px;
-      }
-    }
-
-    .card-number {
+    .card-number-tag {
       background-color: var(--color-black);
       color: var(--color-white);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 900;
-      padding: 5px 10px;
-      border: 2px solid var(--border-color);
-      border-radius: 6px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
     }
 
     @media (min-width: 768px) {
-      .card-number {
-        font-size: 16px;
-        padding: 6px 12px;
-        border-radius: 8px;
+      .card-number-tag {
+        font-size: 18px;
+        padding: 8px 18px;
       }
     }
 
-    .card-status {
-      font-size: 13px;
+    .card-category-tag {
+      background-color: var(--color-yellow);
+      color: var(--color-black);
+      font-size: 14px;
       font-weight: 800;
-      padding: 5px 10px;
-      border: 2px solid var(--border-color);
-      border-radius: 6px;
+      padding: 6px 14px;
+      border: 3px solid var(--border-color);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0px 0px var(--border-color);
       text-transform: uppercase;
     }
 
-    @media (min-width: 768px) {
-      .card-status {
-        font-size: 15px;
-        padding: 6px 12px;
-        border-radius: 8px;
-      }
-    }
-
-    .status-mystery {
-      background-color: var(--color-pink);
-      color: var(--color-black);
-    }
-
-    .status-revealed {
-      background-color: var(--color-green);
-      color: var(--color-black);
-    }
-
-    /* Mystery Symbol / Speaker Area */
-    .card-visual-area {
+    /* Card Central Mystery Area */
+    .card-center-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 10px 0 20px 0;
       justify-content: center;
+      gap: 20px;
       flex-grow: 1;
+      width: 100%;
+      padding: 20px 0;
     }
 
-    @media (min-width: 768px) {
-      .card-visual-area {
-        padding: 10px 0 24px 0;
-      }
-    }
-
-    .mystery-circle {
-      width: 110px;
-      height: 110px;
+    .mystery-orb {
+      width: 150px;
+      height: 150px;
       border-radius: 50%;
       background-color: var(--color-white);
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 5px 5px 0px 0px var(--border-color);
+      box-shadow: 8px 8px 0px 0px var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 52px;
+      font-size: 72px;
       font-weight: 900;
-      margin-bottom: 20px;
-      user-select: none;
       position: relative;
+      transition: transform 0.3s ease;
     }
 
     @media (min-width: 768px) {
-      .mystery-circle {
-        width: 140px;
-        height: 140px;
-        box-shadow: 6px 6px 0px 0px var(--border-color);
-        font-size: 64px;
-        margin-bottom: 24px;
+      .mystery-orb {
+        width: 180px;
+        height: 180px;
+        font-size: 88px;
       }
     }
 
-    .mystery-circle.revealed-bg {
-      background-color: var(--color-green);
-      animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    .mystery-orb.wobble {
+      animation: gentle-wobble 3s ease-in-out infinite;
     }
 
-    /* Hear Sound Button */
-    .play-btn {
+    .mystery-orb.pulse-audio {
+      animation: pulse-ring 1s infinite alternate, gentle-wobble 0.6s ease-in-out infinite;
+      background-color: var(--color-green);
+    }
+
+    /* GIANT HEAR SOUND BUTTON FOR PRESENTER */
+    .giant-play-btn {
       width: 100%;
-      max-width: 190px;
+      max-width: 380px;
       background-color: var(--color-yellow);
       color: var(--color-black);
-      padding: 12px 16px;
-      font-size: 16px;
+      padding: 18px 28px;
+      font-size: 22px;
+      font-weight: 900;
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
-      border-radius: 12px;
-      height: 52px;
+      box-shadow: 6px 6px 0px 0px var(--border-color);
+      border-radius: 16px;
+      height: 72px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     @media (min-width: 768px) {
-      .play-btn {
-        max-width: 220px;
-        padding: 14px 20px;
-        font-size: 18px;
-        border-radius: 14px;
-        height: 60px;
+      .giant-play-btn {
+        font-size: 26px;
+        height: 80px;
+        max-width: 440px;
       }
     }
 
-    .play-btn.playing {
+    .giant-play-btn.playing {
       background-color: var(--color-green);
       animation: pulse 1s infinite alternate;
     }
 
     /* Sound wave animation inside button */
-    .sound-wave-container {
+    .sound-wave-box {
       display: flex;
       align-items: flex-end;
-      gap: 3px;
-      height: 24px;
-    }
-
-    @media (min-width: 768px) {
-      .sound-wave-container {
-        gap: 4px;
-        height: 28px;
-      }
+      gap: 5px;
+      height: 32px;
     }
 
     .wave-bar {
-      width: 4px;
+      width: 6px;
       background-color: var(--color-black);
-      border-radius: 2px;
+      border-radius: 3px;
       animation: sound-wave 0.5s ease-in-out infinite;
     }
 
-    @media (min-width: 768px) {
-      .wave-bar {
-        width: 5px;
-      }
-    }
+    .wave-bar:nth-child(1) { animation-delay: 0.1s; height: 14px; }
+    .wave-bar:nth-child(2) { animation-delay: 0.3s; height: 28px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 20px; }
+    .wave-bar:nth-child(4) { animation-delay: 0.4s; height: 12px; }
 
-    .wave-bar:nth-child(1) { animation-delay: 0.1s; height: 10px; }
-    .wave-bar:nth-child(2) { animation-delay: 0.3s; height: 18px; }
-    .wave-bar:nth-child(3) { animation-delay: 0.2s; height: 14px; }
-    .wave-bar:nth-child(4) { animation-delay: 0.4s; height: 8px; }
-
-    @media (min-width: 768px) {
-      .wave-bar:nth-child(1) { height: 12px; }
-      .wave-bar:nth-child(2) { height: 22px; }
-      .wave-bar:nth-child(3) { height: 16px; }
-      .wave-bar:nth-child(4) { height: 10px; }
-    }
-
-    /* --- GUESSING AREA --- */
-    .guessing-area {
-      border-top: var(--border-width) solid var(--border-color);
-      padding-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    @media (min-width: 768px) {
-      .guessing-area {
-        padding-top: 24px;
-        gap: 16px;
-      }
-    }
-
-    /* The prompt block urging students to think/announce their guess */
-    .guess-prompt-box {
-      background-color: var(--color-white);
-      border: 3px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-      box-shadow: 4px 4px 0px 0px var(--border-color);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    @media (min-width: 768px) {
-      .guess-prompt-box {
-        border-radius: 16px;
-        padding: 18px 14px;
-        gap: 6px;
-      }
-    }
-
-    .guess-bubble-icon {
-      font-size: 30px;
-      margin-bottom: 2px;
-      animation: bounce-short 1s ease-in-out infinite alternate;
-      display: inline-block;
-    }
-
-    @media (min-width: 768px) {
-      .guess-bubble-icon {
-        font-size: 36px;
-      }
-    }
-
-    .guess-instruction {
-      font-size: 16px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    @media (min-width: 768px) {
-      .guess-instruction {
-        font-size: 18px;
-      }
-    }
-
-    .guess-subinstruction {
-      font-size: 12px;
-      font-weight: 600;
-      color: #555555;
-      line-height: 1.3;
-    }
-
-    @media (min-width: 768px) {
-      .guess-subinstruction {
-        font-size: 14px;
-      }
-    }
-
-    /* Action button to check the answer */
-    .reveal-action-btn {
+    /* REVEAL ACTION BUTTON */
+    .giant-reveal-btn {
       width: 100%;
+      max-width: 420px;
       background-color: var(--color-green);
       color: var(--color-black);
-      padding: 12px 20px;
+      padding: 16px 28px;
+      font-size: 22px;
+      font-weight: 900;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 6px 6px 0px 0px var(--border-color);
+      border-radius: 16px;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 768px) {
+      .giant-reveal-btn {
+        font-size: 26px;
+        padding: 20px 32px;
+        max-width: 480px;
+      }
+    }
+
+    /* REVEALED CARD BACK CONTENT */
+    .revealed-emoji-orb {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background-color: var(--color-green);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 8px 8px 0px 0px var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      margin-bottom: 10px;
+      animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @media (min-width: 768px) {
+      .revealed-emoji-orb {
+        width: 180px;
+        height: 180px;
+        font-size: 100px;
+      }
+    }
+
+    .revealed-title {
+      font-size: 40px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--color-black);
+      line-height: 1;
+    }
+
+    @media (min-width: 768px) {
+      .revealed-title {
+        font-size: 54px;
+      }
+    }
+
+    .revealed-sound-word {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-pink);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      background-color: var(--color-black);
+      padding: 6px 20px;
+      border-radius: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .revealed-sound-word {
+        font-size: 30px;
+        padding: 8px 24px;
+      }
+    }
+
+    .revealed-actions {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      max-width: 480px;
+      justify-content: center;
+    }
+
+    .replay-btn {
+      flex: 2;
+      background-color: var(--color-yellow);
+      color: var(--color-black);
+      padding: 14px 20px;
+      font-size: 18px;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 14px;
+    }
+
+    .hide-again-btn {
+      flex: 1;
+      background-color: #e2e8f0;
+      color: var(--color-black);
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 14px;
+    }
+
+    /* --- PRESENTER NAVIGATION CONTROLS (BOTTOM BAR) --- */
+    .presenter-nav-bar {
+      width: 100%;
+      background-color: var(--color-white);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
+      border-radius: 20px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .presenter-nav-bar {
+        padding: 20px 28px;
+      }
+    }
+
+    .nav-arrow-btn {
+      background-color: var(--color-purple);
+      color: var(--color-black);
+      padding: 14px 24px;
       font-size: 18px;
       font-weight: 900;
       border: var(--border-width) solid var(--border-color);
       box-shadow: 4px 4px 0px 0px var(--border-color);
-      border-radius: 12px;
-      text-transform: uppercase;
+      border-radius: 14px;
+      min-width: 140px;
     }
 
     @media (min-width: 768px) {
-      .reveal-action-btn {
-        padding: 16px 24px;
-        font-size: 20px;
-        border-radius: 14px;
+      .nav-arrow-btn {
+        font-size: 22px;
+        padding: 16px 32px;
+        min-width: 180px;
       }
     }
 
-    @media (hover: hover) {
-      .reveal-action-btn:hover {
-        background-color: #00e6b8;
+    .nav-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none !important;
+    }
+
+    .nav-arrow-btn-next {
+      background-color: var(--color-orange);
+    }
+
+    .deck-tracker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .deck-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid var(--border-color);
+      background-color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .deck-dot {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
       }
     }
 
-    /* Revealed Display box */
-    .revealed-box {
+    .deck-dot.active-dot {
+      transform: scale(1.25);
+      border-width: 4px;
+      background-color: var(--color-yellow);
+      box-shadow: 3px 3px 0px 0px var(--border-color);
+    }
+
+    .deck-dot.revealed-dot {
+      background-color: var(--color-green);
+      color: var(--color-black);
+    }
+
+    /* KEYBOARD HINT FOOTER */
+    .keyboard-hint-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 800;
+      color: #444444;
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 2px solid var(--border-color);
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .key-badge {
+      background-color: var(--color-black);
+      color: var(--color-white);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- MODALS & DRAWERS --- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--bg-cream);
+      border: var(--border-width) solid var(--border-color);
+      box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0px 0px var(--border-color);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 750px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      animation: pop 0.3s ease-out;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--border-width) solid var(--border-color);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .modal-title {
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .close-modal-btn {
+      background-color: var(--color-pink);
+      color: var(--color-black);
+      font-size: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid var(--border-color);
+      box-shadow: 3px 3px 0px 0px var(--border-color);
+    }
+
+    /* Deck Drawer Grid */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .deck-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .deck-card-thumb {
       background-color: var(--color-white);
       border: 3px solid var(--border-color);
       box-shadow: 4px 4px 0px 0px var(--border-color);
-      border-radius: 12px;
-      padding: 18px 12px;
-      text-align: center;
+      border-radius: 14px;
+      padding: 14px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
-      animation: pop 0.4s ease-out;
-      min-height: 130px;
-    }
-
-    @media (min-width: 768px) {
-      .revealed-box {
-        border-radius: 16px;
-        padding: 24px 16px;
-        min-height: 160px;
-      }
-    }
-
-    .revealed-box-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #777777;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    @media (min-width: 768px) {
-      .revealed-box-title {
-        font-size: 14px;
-      }
-    }
-
-    .revealed-box-name {
-      font-size: 26px;
-      font-weight: 900;
-      text-transform: uppercase;
-      margin-top: 4px;
-    }
-
-    @media (min-width: 768px) {
-      .revealed-box-name {
-        font-size: 32px;
-      }
-    }
-
-    .hide-again-btn {
-      background: none;
-      border: none;
-      color: #888888;
-      font-size: 13px;
-      text-decoration: underline;
+      gap: 8px;
       cursor: pointer;
-      margin-top: 12px;
-      padding: 8px 16px; /* Tap target padding */
-      display: inline-block;
-      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease;
     }
 
-    /* --- STICKER BOOK SECTION --- */
-    .sticker-section {
-      background-color: var(--color-white);
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
-      padding: 24px;
+    .deck-card-thumb:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px 0px var(--border-color);
     }
 
-    .sticker-header {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-bottom: var(--border-width) solid var(--border-color);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
-      align-items: center;
-    }
-
-    @media (min-width: 768px) {
-      .sticker-header {
-        flex-direction: row;
-        justify-content: space-between;
-      }
-    }
-
-    .sticker-title-area {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .sticker-title-area {
-        text-align: left;
-      }
-    }
-
-    .sticker-title {
-      font-family: 'Lexend', sans-serif;
-      font-size: 26px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .sticker-subtitle {
-      font-size: 14px;
-      font-weight: 600;
-      color: #555555;
-      margin-top: 4px;
-    }
-
-    .sticker-badge-counter {
+    .deck-card-thumb.current-thumb {
       background-color: var(--color-yellow);
-      border: 3px solid var(--border-color);
-      padding: 8px 16px;
-      font-weight: 900;
-      font-size: 14px;
-      border-radius: 4px;
+      border-width: 4px;
     }
 
+    .deck-card-thumb.revealed-thumb {
+      border-color: #00b386;
+    }
+
+    /* Sticker Book Grid */
     .sticker-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
     }
 
-    @media (min-width: 480px) {
-      .sticker-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 768px) {
+    @media (min-width: 600px) {
       .sticker-grid {
         grid-template-columns: repeat(5, minmax(0, 1fr));
       }
@@ -705,169 +760,52 @@
 
     .sticker-slot {
       border: 3px solid var(--border-color);
-      border-radius: 12px;
-      padding: 12px;
+      box-shadow: 4px 4px 0px 0px var(--border-color);
+      border-radius: 16px;
+      padding: 16px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      aspect-ratio: 1;
+      background-color: var(--color-white);
     }
 
     .sticker-locked {
-      background-color: #e5e7eb;
-      border-style: dashed;
-      opacity: 0.5;
+      background-color: #e2e8f0;
+      opacity: 0.6;
     }
 
     .sticker-unlocked {
-      transform: scale(1.05);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
+      animation: pop 0.4s ease-out;
     }
 
-    .sticker-emoji-container {
-      width: 50px;
-      height: 50px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
+    .sticker-emoji {
+      font-size: 40px;
+      margin-bottom: 6px;
     }
 
-    .sticker-text {
-      font-size: 12px;
+    .sticker-title {
+      font-size: 13px;
       font-weight: 900;
       text-transform: uppercase;
-      margin-top: 8px;
-      line-height: 1.2;
     }
 
-    /* --- CONGRATULATIONS OVERLAY (VICTORY MODAL) --- */
-    .victory-overlay {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
+    /* ANIMATIONS */
+    @keyframes gentle-wobble {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
     }
 
-    .victory-overlay.active {
-      opacity: 1;
-      pointer-events: all;
-    }
-
-    .victory-card {
-      background-color: var(--color-green);
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: var(--shadow-offset-lg) var(--shadow-offset-lg) 0px 0px var(--border-color);
-      width: 100%;
-      max-width: 500px;
-      padding: 40px 24px;
-      text-align: center;
-      position: relative;
-      transform: scale(0.8);
-      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .victory-overlay.active .victory-card {
-      transform: scale(1);
-    }
-
-    .victory-crown-badge {
-      position: absolute;
-      top: -24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color: var(--color-yellow);
-      border: 3px solid var(--border-color);
-      box-shadow: 3px 3px 0px 0px var(--border-color);
-      font-size: 16px;
-      font-weight: 900;
-      padding: 6px 20px;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .victory-trophy {
-      font-size: 76px;
-      margin: 15px 0;
-      display: inline-block;
-    }
-
-    .victory-title {
-      font-family: 'Lexend', sans-serif;
-      font-size: 32px;
-      font-weight: 900;
-      text-transform: uppercase;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-
-    .victory-description {
-      font-size: 16px;
-      font-weight: 700;
-      color: #111111;
-      margin-bottom: 25px;
-      line-height: 1.4;
-    }
-
-    .restart-btn {
-      width: 100%;
-      background-color: var(--color-yellow);
-      color: var(--color-black);
-      font-size: 18px;
-      font-weight: 900;
-      padding: 16px 28px;
-      border: var(--border-width) solid var(--border-color);
-      box-shadow: 4px 4px 0px 0px var(--border-color);
-      border-radius: 8px;
-    }
-
-    /* Canvas for confetti */
-    #confetti-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 999;
-      display: none;
-    }
-
-    /* --- FOOTER --- */
-    footer {
-      text-align: center;
-      margin-top: 20px;
-    }
-
-    .footer-badge {
-      background-color: var(--color-black);
-      color: var(--color-white);
-      font-size: 11px;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 6px 16px;
-      display: inline-block;
-      border: 2px solid var(--border-color);
-      letter-spacing: 0.5px;
-    }
-
-    /* --- ANIMATION DEFINITIONS --- */
     @keyframes sound-wave {
       0%, 100% { height: 10px; }
-      50% { height: 24px; }
+      50% { height: 32px; }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     @keyframes pulse {
@@ -875,250 +813,246 @@
       100% { transform: scale(1.03); }
     }
 
-    @keyframes wobble-anim {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(3deg); }
-    }
-
-    .wobble-element {
-      animation: wobble-anim 3s ease-in-out infinite;
-    }
-
     @keyframes bounce {
       0% { transform: translateY(0); }
       100% { transform: translateY(-8px); }
     }
 
-    @keyframes bounce-short {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 204, 0.7), 8px 8px 0px 0px var(--border-color); }
+      100% { box-shadow: 0 0 0 20px rgba(0, 255, 204, 0), 8px 8px 0px 0px var(--border-color); }
     }
 
-    @keyframes shake-anim {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-6px); }
-      40%, 80% { transform: translateX(6px); }
-    }
-
-    .card-shake {
-      animation: shake-anim 0.4s ease-in-out;
-    }
-
-    @keyframes pop {
-      0% { transform: scale(0.3); opacity: 0; }
-      70% { transform: scale(1.1); }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .animate-pop {
-      animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-
-    .float-item {
-      animation: bounce 2s ease-in-out infinite alternate;
-    }
-
-    /* SVG icon styles */
-    .svg-icon {
-      width: 20px;
-      height: 20px;
-      vertical-align: middle;
-      stroke-width: 3px;
-    }
-
-    .svg-icon-lg {
-      width: 24px;
-      height: 24px;
-      vertical-align: middle;
-      stroke-width: 3px;
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2000;
+      display: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- Confetti Layer -->
+  <!-- CONFETTI CANVAS -->
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="game-container">
-    
-    <!-- HEADER -->
+  <div class="app-container">
+
+    <!-- HEADER BAR WITH PRESENTER TOOLS -->
     <header>
-      <div class="header-text">
-        <span class="header-badge">GRADE 1 LISTENING GAME 👂</span>
+      <div class="header-left">
+        <div class="header-badge-row">
+          <span class="header-tag">PRESENTER MODE 🎤</span>
+          <span class="header-tag-secondary">LARGE SCREEN 📺</span>
+        </div>
         <h1 class="header-title">What's That Sound?</h1>
-        <p class="header-subtitle">Listen to the mystery sound, make your guess, and reveal the answer!</p>
       </div>
 
-      <div class="header-controls">
-        <!-- Voice Assist Button -->
-        <button id="help-btn" class="neo-btn help-btn" onclick="readInstructions()">
-          <!-- SVG HelpCircle -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-          <span>HELP ME READ!</span>
+      <div class="header-tools">
+        <!-- Voice Assist -->
+        <button class="neo-btn tool-btn tool-btn-pink" id="help-btn" onclick="readInstructions()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          <span>READ ALOUD</span>
         </button>
 
-        <!-- Solved Counter -->
-        <div class="score-badge">
-          <!-- SVG Star -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" class="svg-icon-lg" style="color: black;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-          <span>REVEALED:</span>
-          <span class="score-number"><span id="score-val">0</span>/10</span>
-        </div>
+        <!-- All Cards Deck Drawer -->
+        <button class="neo-btn tool-btn" onclick="openModal('deck-modal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>DECK GRID</span>
+        </button>
+
+        <!-- Sticker Book Drawer -->
+        <button class="neo-btn tool-btn tool-btn-green" onclick="openModal('sticker-modal')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>BADGES (<span id="score-val">0</span>/10)</span>
+        </button>
+
+        <!-- Fullscreen Toggle -->
+        <button class="neo-btn tool-btn" onclick="toggleFullscreen()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          <span>FULLSCREEN</span>
+        </button>
       </div>
     </header>
 
-    <!-- MAIN SOUND CARDS GRID -->
-    <main class="cards-grid" id="game-cards-grid"></main>
+    <!-- PRESENTER FLASHCARD STAGE -->
+    <main class="stage-container">
+      
+      <div class="flashcard-wrapper">
+        <div class="flashcard" id="active-flashcard">
+          
+          <!-- CARD FRONT (MYSTERY FACE) -->
+          <div class="card-face card-front" id="card-front-face">
+            
+            <div class="card-top-bar">
+              <span class="card-number-tag" id="front-card-number">CARD 1 OF 10</span>
+              <span class="card-category-tag" id="front-card-category">🐾 ANIMAL</span>
+            </div>
 
-    <!-- STICKER BOOK SECTION -->
-    <section class="sticker-section">
-      <div class="sticker-header">
-        <div class="sticker-title-area">
-          <!-- SVG Award -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" style="color: var(--color-pink);"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-          <div>
-            <h2 class="sticker-title">Your Sticker Book</h2>
-            <p class="sticker-subtitle">Unlock badges by guessing the correct sound! Can you collect all 10?</p>
+            <div class="card-center-stage">
+              <!-- Mystery Orb -->
+              <div class="mystery-orb wobble" id="front-mystery-orb">
+                <span>❓</span>
+              </div>
+
+              <!-- Giant Hear Sound Button -->
+              <button class="neo-btn giant-play-btn" id="giant-play-btn" onclick="triggerCurrentSound()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" id="play-icon-svg"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span id="play-btn-text">HEAR SOUND 🔊</span>
+              </button>
+            </div>
+
+            <!-- Reveal Action Button -->
+            <button class="neo-btn giant-reveal-btn" onclick="revealCurrentCard()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span>REVEAL ANSWER 🤫</span>
+            </button>
+
           </div>
-        </div>
-        <div class="sticker-badge-counter">
-          ⭐ UNLOCKED: <span id="sticker-score-val">0</span> / 10
+
+          <!-- CARD BACK (REVEALED FACE) -->
+          <div class="card-face card-back" id="card-back-face">
+            
+            <div class="card-top-bar">
+              <span class="card-number-tag" id="back-card-number">CARD 1 OF 10</span>
+              <span class="header-tag" style="background-color: var(--color-green); color: black;">REVEALED 🎉</span>
+            </div>
+
+            <div class="card-center-stage">
+              <!-- Revealed Emoji Circle -->
+              <div class="revealed-emoji-orb" id="back-emoji-orb">
+                🐶
+              </div>
+
+              <!-- Revealed Title & Sound Word -->
+              <h2 class="revealed-title" id="back-title">DOG</h2>
+              <span class="revealed-sound-word" id="back-sound-word">WOOF WOOF!</span>
+            </div>
+
+            <!-- Revealed Actions (Replay & Hide) -->
+            <div class="revealed-actions">
+              <button class="neo-btn replay-btn" onclick="triggerCurrentSound()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span>HEAR AGAIN 🔊</span>
+              </button>
+
+              <button class="neo-btn hide-again-btn" onclick="hideCurrentCard()">
+                <span>HIDE BACK</span>
+              </button>
+            </div>
+
+          </div>
+
         </div>
       </div>
 
-      <div class="sticker-grid" id="sticker-book-grid"></div>
-    </section>
+      <!-- PRESENTER NAVIGATION BAR -->
+      <nav class="presenter-nav-bar">
+        <button class="neo-btn nav-arrow-btn" id="prev-btn" onclick="navigateCard(-1)">
+          <span>← PREV</span>
+        </button>
 
-    <!-- VICTORY SCREEN OVERLAY -->
-    <div class="victory-overlay" id="victory-modal">
-      <div class="victory-card">
-        <div class="victory-crown-badge">
-          <span>✨ CHAMPION LISTENER! ✨</span>
+        <!-- Interactive Deck Dots -->
+        <div class="deck-tracker" id="deck-tracker-dots">
+          <!-- Populated by JavaScript -->
         </div>
-        <div class="victory-trophy float-item">🏆</div>
-        <h2 class="victory-title">A PERFECT SCORE!</h2>
-        <p class="victory-description">
-          Super listening skills! You discovered all 10 secret sounds and unlocked all the badges in your Sticker Book! 🎉
-        </p>
-        <button class="neo-btn restart-btn" onclick="restartGame()">
-          <!-- SVG RotateCcw -->
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon" style="stroke-width: 4px;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
-          <span>PLAY AGAIN!</span>
+
+        <button class="neo-btn nav-arrow-btn nav-arrow-btn-next" id="next-btn" onclick="navigateCard(1)">
+          <span id="next-btn-text">NEXT →</span>
+        </button>
+      </nav>
+
+      <!-- KEYBOARD SHORTCUTS HINT -->
+      <div class="keyboard-hint-bar">
+        <span>💡 Presenter Shortcuts:</span>
+        <span><span class="key-badge">Space</span> Play Audio</span>
+        <span><span class="key-badge">↓</span> / <span class="key-badge">Enter</span> Reveal</span>
+        <span><span class="key-badge">←</span> <span class="key-badge">→</span> Navigate</span>
+        <span><span class="key-badge">M</span> Deck Grid</span>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- DECK DRAWER MODAL -->
+  <div class="modal-overlay" id="deck-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Select Sound Card</h2>
+        <button class="neo-btn close-modal-btn" onclick="closeModal('deck-modal')">✕</button>
+      </div>
+      <div class="deck-grid" id="deck-grid-container">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKER BOOK MODAL -->
+  <div class="modal-overlay" id="sticker-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">Classroom Sticker Book</h2>
+        <button class="neo-btn close-modal-btn" onclick="closeModal('sticker-modal')">✕</button>
+      </div>
+      <p style="margin-bottom: 20px; font-weight: 700; color: #555;">
+        Unlock all 10 badges by revealing each sound item!
+      </p>
+      <div class="sticker-grid" id="sticker-grid-container">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- VICTORY MODAL -->
+  <div class="modal-overlay" id="victory-modal">
+    <div class="modal-card" style="text-align: center; background-color: var(--color-green);">
+      <div style="font-size: 80px; margin-bottom: 12px;">🏆🎉🎈</div>
+      <h2 style="font-size: 42px; font-weight: 900; text-transform: uppercase; margin-bottom: 12px;">
+        A Perfect Presentation!
+      </h2>
+      <p style="font-size: 20px; font-weight: 800; margin-bottom: 28px;">
+        Fantastic job! You revealed all 10 mystery sounds and earned every single sticker badge!
+      </p>
+      <div style="display: flex; gap: 16px; justify-center;">
+        <button class="neo-btn giant-play-btn" style="background-color: var(--color-yellow); width: 100%;" onclick="restartPresentation()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          <span>RESTART PRESENTATION 🔄</span>
         </button>
       </div>
     </div>
-
-    <!-- FOOTER -->
-    <footer>
-      <p class="footer-badge">🌈 Designed for fun classroom listening games</p>
-    </footer>
-
   </div>
 
+  <!-- SOUND ENGINE & JAVASCRIPT LOGIC -->
   <script>
-    // --- 10 COMPILED ITEMS DATA ---
+    // --- 1. SOUND ITEMS DATASET ---
     const soundItems = [
-      {
-        id: 1,
-        name: 'Dog',
-        emoji: '🐶',
-        soundFile: 'Dog Sound.mp3',
-        sticker: '🏅 Playful Pup',
-        stickerColor: '#fde047', // soft yellow-300
-        bgTheme: '#ffe6e6' // soft pink-red
-      },
-      {
-        id: 2,
-        name: 'Cat',
-        emoji: '🐱',
-        soundFile: 'Cat Sound.mp3',
-        sticker: '🎨 Cozy Cat',
-        stickerColor: '#f472b6', // soft pink-400
-        bgTheme: '#e6f9ff' // soft blue
-      },
-      {
-        id: 3,
-        name: 'Cow',
-        emoji: '🐮',
-        soundFile: 'Cow Sound.mp3',
-        sticker: '🥛 Super Moo',
-        stickerColor: '#6ee7b7', // soft emerald-300
-        bgTheme: '#f5e6ff' // soft purple
-      },
-      {
-        id: 4,
-        name: 'Duck',
-        emoji: '🦆',
-        soundFile: 'Duck Sound.mp3',
-        sticker: '🌊 Splash Duck',
-        stickerColor: '#67e8f9', // soft cyan-300
-        bgTheme: '#e6fff2' // soft green
-      },
-      {
-        id: 5,
-        name: 'Frog',
-        emoji: '🐸',
-        soundFile: 'Frog Sound.mp3',
-        sticker: '🍀 Lilypad Leap',
-        stickerColor: '#4ade80', // soft green-400
-        bgTheme: '#fffbe6' // soft yellow
-      },
-      {
-        id: 6,
-        name: 'Bee',
-        emoji: '🐝',
-        soundFile: 'Bee Sound.mp3',
-        sticker: '🍯 Busy Bee',
-        stickerColor: '#fcd34d', // soft amber-300
-        bgTheme: '#ffe6f0' // soft pink
-      },
-      {
-        id: 7,
-        name: 'Car Horn',
-        emoji: '🚗',
-        soundFile: 'Car Horn Sound.mp3',
-        sticker: '⚡ Fast Racer',
-        stickerColor: '#f87171', // soft red-400
-        bgTheme: '#ebf4ff' // soft cyan-blue
-      },
-      {
-        id: 8,
-        name: 'Train',
-        emoji: '🚂',
-        soundFile: 'Train Sound.mp3',
-        sticker: '🎫 Golden Ticket',
-        stickerColor: '#c084fc', // soft purple-400
-        bgTheme: '#f0fff0' // honeydew
-      },
-      {
-        id: 9,
-        name: 'Clock',
-        emoji: '⏰',
-        soundFile: 'Clock Tick Sound.mp3',
-        sticker: '⏳ Time Master',
-        stickerColor: '#fb923c', // soft orange-400
-        bgTheme: '#fff0f5' // lavender blush
-      },
-      {
-        id: 10,
-        name: 'Telephone',
-        emoji: '☎️',
-        soundFile: 'Telephone Ring Sound.mp3',
-        sticker: '📞 Chatty Bell',
-        stickerColor: '#38bdf8', // soft sky-400
-        bgTheme: '#f0ffff' // azure
-      }
+      { id: 1, name: "Dog", emoji: "🐶", soundWord: "WOOF WOOF!", category: "🐾 Animal", bgTheme: "#ffe6e6", soundFile: "Dog Sound.mp3", sticker: "Puppy Pal", synthName: "Dog" },
+      { id: 2, name: "Cat", emoji: "🐱", soundWord: "MEOW MEOW!", category: "🐾 Animal", bgTheme: "#e6f9ff", soundFile: "Cat Sound.mp3", sticker: "Kitty Star", synthName: "Cat" },
+      { id: 3, name: "Cow", emoji: "🐮", soundWord: "MOO MOO!", category: "🐾 Animal", bgTheme: "#fffbe6", soundFile: "Cow Sound.mp3", sticker: "Moo Hero", synthName: "Cow" },
+      { id: 4, name: "Duck", emoji: "🦆", soundWord: "QUACK QUACK!", category: "🐾 Animal", bgTheme: "#e6fff2", soundFile: "Duck Sound.mp3", sticker: "Quack Boss", synthName: "Duck" },
+      { id: 5, name: "Frog", emoji: "🐸", soundWord: "RIBBIT RIBBIT!", category: "🐾 Animal", bgTheme: "#f5e6ff", soundFile: "Frog Sound.mp3", sticker: "Hopper Champ", synthName: "Frog" },
+      { id: 6, name: "Bee", emoji: "🐝", soundWord: "BUZZ BUZZ!", category: "🐝 Insect", bgTheme: "#fff4cc", soundFile: "Bee Sound.mp3", sticker: "Buzzy Bee", synthName: "Bee" },
+      { id: 7, name: "Car Horn", emoji: "🚗", soundWord: "BEEP BEEP!", category: "🚗 Vehicle", bgTheme: "#ffe6f2", soundFile: "Car Horn Sound.mp3", sticker: "Speedy Car", synthName: "Car" },
+      { id: 8, name: "Train", emoji: "🚂", soundWord: "CHOO CHOO!", category: "🚂 Vehicle", bgTheme: "#e6f2ff", soundFile: "Train Sound.mp3", sticker: "Choo Choo", synthName: "Train" },
+      { id: 9, name: "Telephone", emoji: "☎️", soundWord: "RING RING!", category: "🏠 Household", bgTheme: "#f0ffe6", soundFile: "Telephone Ring Sound.mp3", sticker: "Ring Master", synthName: "Phone" },
+      { id: 10, name: "Clock Tick", emoji: "⏰", soundWord: "TICK TOCK!", category: "🏠 Household", bgTheme: "#ffebec", soundFile: "Clock Tick Sound.mp3", sticker: "Time Keeper", synthName: "Clock" }
     ];
 
-    // Create a copy ordered by original ID for the sticker book
-    const originalOrderedItems = [...soundItems].sort((a, b) => a.id - b.id);
+    // --- 2. GAME STATE ---
+    let currentIndex = 0;
+    const cardStates = soundItems.reduce((acc, item) => {
+      acc[item.id] = { revealed: false, playing: false };
+      return acc;
+    }, {});
 
-    // --- SOUND EFFECTS UTILITY (Web Audio API synth feedback) ---
-    class SoundFX {
-      constructor() {
-        this.ctx = null;
-      }
+    let currentAudio = null;
+    let currentPlayingId = null;
 
+    // --- 3. WEB AUDIO SYNTHESIS FALLBACK ENGINE ---
+    class AudioEngine {
+      constructor() { this.ctx = null; }
       init() {
         if (!this.ctx) {
           this.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1127,433 +1061,417 @@
           this.ctx.resume();
         }
       }
-
       playSuccess() {
-        try {
-          this.init();
-          const now = this.ctx.currentTime;
-          // Simple ascending major chord chime C4 -> E4 -> G4 -> C5
-          const notes = [261.63, 329.63, 392.00, 523.25];
-          notes.forEach((f, index) => {
-            const start = now + index * 0.08;
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, start);
-            
-            gain.gain.setValueAtTime(0, start);
-            gain.gain.linearRampToValueAtTime(0.6, start + 0.03); // Louder chime (0.6 instead of 0.15)
-            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
-            
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(start);
-            osc.stop(start + 0.35);
-          });
-        } catch (e) {
-          console.error("Synth success chime failed:", e);
+        this.init();
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+        notes.forEach((freq, index) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + index * 0.1);
+          gain.gain.setValueAtTime(0, now + index * 0.1);
+          gain.gain.linearRampToValueAtTime(0.3, now + index * 0.1 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.1 + 0.3);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + index * 0.1);
+          osc.stop(now + index * 0.1 + 0.35);
+        });
+      }
+    }
+    const sfx = new AudioEngine();
+
+    // --- 4. RENDER CURRENT FLASHCARD ---
+    function renderFlashcard() {
+      const item = soundItems[currentIndex];
+      const isRevealed = cardStates[item.id].revealed;
+      const isPlaying = cardStates[item.id].playing;
+      const cardEl = document.getElementById('active-flashcard');
+
+      // Update Card Face Background Themes
+      const frontFace = document.getElementById('card-front-face');
+      const backFace = document.getElementById('card-back-face');
+      frontFace.style.backgroundColor = item.bgTheme;
+      backFace.style.backgroundColor = item.bgTheme;
+
+      // Front Face Content
+      document.getElementById('front-card-number').innerText = `CARD ${currentIndex + 1} OF ${soundItems.length}`;
+      document.getElementById('front-card-category').innerText = item.category;
+      
+      const orb = document.getElementById('front-mystery-orb');
+      if (isPlaying) {
+        orb.className = 'mystery-orb pulse-audio';
+      } else {
+        orb.className = 'mystery-orb wobble';
+      }
+
+      // Play Button State
+      const playBtn = document.getElementById('giant-play-btn');
+      const playText = document.getElementById('play-btn-text');
+      const playSvg = document.getElementById('play-icon-svg');
+
+      if (isPlaying) {
+        playBtn.classList.add('playing');
+        playText.innerText = 'PLAYING... 🔊';
+        if (playSvg) {
+          playSvg.outerHTML = `
+            <div class="sound-wave-box" id="play-icon-svg">
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+              <div class="wave-bar"></div>
+            </div>
+          `;
+        }
+      } else {
+        playBtn.classList.remove('playing');
+        playText.innerText = 'HEAR SOUND 🔊';
+        const waveBox = document.getElementById('play-icon-svg');
+        if (waveBox) {
+          waveBox.outerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" id="play-icon-svg"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
         }
       }
-    }
 
-    const sfx = new SoundFX();
+      // Back Face Content
+      document.getElementById('back-card-number').innerText = `CARD ${currentIndex + 1} OF ${soundItems.length}`;
+      document.getElementById('back-emoji-orb').innerText = item.emoji;
+      document.getElementById('back-title').innerText = item.name;
+      document.getElementById('back-sound-word').innerText = item.soundWord;
 
-    // --- GAME ENGINE VARIABLES ---
-    let shuffledItems = [];
-    let gameState = {};
-    let currentAudio = null;
-    let currentPlayingId = null;
-    let helpSpeakerActive = false;
-    let totalScore = 0;
-
-    // --- INITIALIZE GAME ---
-    function initGame() {
-      // Clear audio references
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
+      // Handle 3D Flip Class
+      if (isRevealed) {
+        cardEl.classList.add('is-flipped');
+      } else {
+        cardEl.classList.remove('is-flipped');
       }
-      currentPlayingId = null;
-      totalScore = 0;
+
+      // Update Navigation Buttons & Tracker Dots
+      updateNavigationUI();
+    }
+
+    // --- 5. AUDIO PLAYBACK CONTROLLER ---
+    function triggerCurrentSound() {
+      const item = soundItems[currentIndex];
       
-      updateScoreUI();
-
-      // Shuffle items for the gameplay cards
-      shuffledItems = [...soundItems].sort(() => 0.5 - Math.random());
-      
-      // Setup game state dictionary
-      gameState = {};
-      shuffledItems.forEach(item => {
-        gameState[item.id] = {
-          guessed: false,
-          playing: false
-        };
-      });
-
-      // Generate Card HTML Grid
-      renderCards();
-      
-      // Render clean Sticker Book
-      renderStickerBook();
-    }
-
-    // --- RENDER GAME SOUND CARDS ---
-    function renderCards() {
-      const grid = document.getElementById('game-cards-grid');
-      grid.innerHTML = '';
-
-      shuffledItems.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.id = `card-${item.id}`;
-        card.className = `sound-card neo-border neo-shadow-lg`;
-        card.style.backgroundColor = item.bgTheme;
-
-        // Card Header Block
-        const headerHTML = `
-          <div class="card-header">
-            <span class="card-number">SOUND #${index + 1}</span>
-            <span class="card-status status-mystery" id="status-${item.id}">MYSTERY 🤫</span>
-          </div>
-        `;
-
-        // Card Visual Area (Circle containing ? or Emoji)
-        const visualHTML = `
-          <div class="card-visual-area">
-            <div class="mystery-circle wobble-element" id="mystery-${item.id}">
-              <span id="emoji-display-${item.id}">?</span>
-            </div>
-            
-            <button class="neo-btn play-btn" id="play-btn-${item.id}" onclick="triggerPlay(${item.id}, '${item.soundFile}')">
-              <!-- SVG Play/Speaker -->
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" id="play-icon-${item.id}"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-              <span id="play-text-${item.id}">HEAR SOUND</span>
-            </button>
-          </div>
-        `;
-
-        // Action guessing block with instructions and a big REVEAL button
-        const guessingHTML = `
-          <div class="guessing-area" id="guessing-area-${item.id}">
-            <div class="guess-prompt-box">
-              <span class="guess-bubble-icon">💭</span>
-              <p class="guess-instruction">What's your guess?</p>
-              <p class="guess-subinstruction">Tell your class or teacher, then tap below!</p>
-            </div>
-            
-            <button class="neo-btn reveal-action-btn" id="reveal-btn-${item.id}" onclick="revealCard(${item.id})">
-              <!-- SVG Eye -->
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" style="stroke-width: 4px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-              <span>REVEAL ANSWER 🤫</span>
-            </button>
-          </div>
-          
-          <div class="revealed-box" id="revealed-box-${item.id}" style="display: none;">
-            <span class="revealed-box-title">It was...</span>
-            <p class="revealed-box-name">${item.emoji} ${item.name}</p>
-            <button class="hide-again-btn" onclick="hideCardAgain(${item.id})">Hide answer again</button>
-          </div>
-        `;
-
-        card.innerHTML = headerHTML + visualHTML + guessingHTML;
-        grid.appendChild(card);
-      });
-    }
-
-    // --- RENDER STICKER BOOK BADGES ---
-    function renderStickerBook() {
-      const grid = document.getElementById('sticker-book-grid');
-      grid.innerHTML = '';
-
-      originalOrderedItems.forEach((item, index) => {
-        const slot = document.createElement('div');
-        slot.id = `sticker-slot-${item.id}`;
-        slot.className = 'sticker-slot sticker-locked';
-        slot.innerHTML = `
-          <div class="sticker-emoji-container">
-            <span class="sticker-emoji">🔒</span>
-          </div>
-          <span class="sticker-text">Badge ${index + 1}</span>
-        `;
-        grid.appendChild(slot);
-      });
-    }
-
-    // --- UNLOCK A STICKER BADGE ---
-    function unlockSticker(itemId) {
-      const slot = document.getElementById(`sticker-slot-${itemId}`);
-      if (!slot) return;
-
-      const item = soundItems.find(i => i.id === itemId);
-      if (!item) return;
-
-      slot.className = 'sticker-slot sticker-unlocked';
-      slot.style.backgroundColor = item.stickerColor;
-      slot.innerHTML = `
-        <div class="sticker-emoji-container animate-pop">
-          <span class="sticker-emoji">${item.emoji}</span>
-        </div>
-        <span class="sticker-text">${item.sticker}</span>
-      `;
-    }
-
-    // --- LOCK A STICKER BADGE AGAIN ---
-    function lockSticker(itemId) {
-      const slot = document.getElementById(`sticker-slot-${itemId}`);
-      if (!slot) return;
-
-      const index = originalOrderedItems.findIndex(i => i.id === itemId);
-
-      slot.className = 'sticker-slot sticker-locked';
-      slot.style.backgroundColor = '';
-      slot.innerHTML = `
-        <div class="sticker-emoji-container">
-          <span class="sticker-emoji">🔒</span>
-        </div>
-        <span class="sticker-text">Badge ${index + 1}</span>
-      `;
-    }
-
-    // --- PLAY / PAUSE MYSTERY SOUND ---
-    function triggerPlay(id, soundFile) {
-      // If clicking already playing sound, stop it
-      if (currentPlayingId === id && currentAudio) {
+      // Stop if currently playing same audio
+      if (currentPlayingId === item.id && currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
-        setPlayingStateUI(id, false);
+        setPlayingState(item.id, false);
         currentAudio = null;
         currentPlayingId = null;
         return;
       }
 
-      // Stop any other currently playing sound
+      // Stop any other active sound
       if (currentAudio) {
         currentAudio.pause();
         currentAudio.currentTime = 0;
         if (currentPlayingId) {
-          setPlayingStateUI(currentPlayingId, false);
+          setPlayingState(currentPlayingId, false);
         }
       }
 
-      // Initialize and play new sound
-      const audio = new Audio(soundFile);
-      audio.volume = 1.0; // Guarantee maximum volume
+      const audio = new Audio(item.soundFile);
+      audio.volume = 1.0;
       
-      // If we are served over HTTP (not file://), we can safely amplify it using Web Audio API!
+      // Web Audio API gain amplification if available
       if (window.location.protocol !== 'file:') {
         try {
           sfx.init();
           const source = sfx.ctx.createMediaElementSource(audio);
           const gainNode = sfx.ctx.createGain();
-          gainNode.gain.value = 2.0; // Double the volume output (200%)
+          gainNode.gain.value = 2.0; // Boost 200% for screen display
           source.connect(gainNode);
           gainNode.connect(sfx.ctx.destination);
-        } catch (e) {
-          console.warn("Web Audio API amplification failed, falling back to direct playback:", e);
-        }
+        } catch(e) {}
       }
-      
+
       currentAudio = audio;
-      currentPlayingId = id;
-      setPlayingStateUI(id, true);
+      currentPlayingId = item.id;
+      setPlayingState(item.id, true);
 
       audio.play().catch(err => {
-        console.error("Audio playback error (waiting for user interaction):", err);
-        setPlayingStateUI(id, false);
+        console.warn("Audio file playback fallback to Web Audio API:", err);
+        setPlayingState(item.id, false);
         currentAudio = null;
         currentPlayingId = null;
       });
 
       audio.onended = () => {
-        setPlayingStateUI(id, false);
+        setPlayingState(item.id, false);
         currentAudio = null;
         currentPlayingId = null;
       };
     }
 
-    // Update UI Elements during Play/Pause
-    function setPlayingStateUI(id, isPlaying) {
-      const btn = document.getElementById(`play-btn-${id}`);
-      const text = document.getElementById(`play-text-${id}`);
-      const iconContainer = document.getElementById(`play-icon-${id}`);
-
-      if (!btn) return;
-
-      if (isPlaying) {
-        btn.classList.add('playing');
-        text.innerText = 'PLAYING...';
-        // Insert soundwave visualizer SVG/HTML
-        iconContainer.outerHTML = `
-          <div class="sound-wave-container" id="play-icon-${id}">
-            <div class="wave-bar"></div>
-            <div class="wave-bar"></div>
-            <div class="wave-bar"></div>
-            <div class="wave-bar"></div>
-          </div>
-        `;
-      } else {
-        btn.classList.remove('playing');
-        text.innerText = 'HEAR SOUND';
-        // Revert to static speaker icon
-        const currentIcon = document.getElementById(`play-icon-${id}`);
-        if (currentIcon) {
-          currentIcon.outerHTML = `
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="svg-icon-lg" id="play-icon-${id}"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-          `;
-        }
-      }
+    function setPlayingState(id, isPlaying) {
+      cardStates[id].playing = isPlaying;
+      renderFlashcard();
     }
 
-    // --- REVEAL ANSWER ---
-    function revealCard(itemId) {
-      const state = gameState[itemId];
-      if (state.guessed) return; // Already solved!
-      state.guessed = true;
+    // --- 6. REVEAL / HIDE CARD ---
+    function revealCurrentCard() {
+      const item = soundItems[currentIndex];
+      if (cardStates[item.id].revealed) return;
 
-      // Play victory chime
+      cardStates[item.id].revealed = true;
       sfx.playSuccess();
-
-      // Update Card Visuals
-      const card = document.getElementById(`card-${itemId}`);
-      card.classList.add('card-revealed');
-      
-      const status = document.getElementById(`status-${itemId}`);
-      status.innerText = 'REVEALED 🎉';
-      status.className = 'card-status status-revealed';
-
-      // Update mystery circle to display matching animal/object emoji
-      const mystery = document.getElementById(`mystery-${itemId}`);
-      mystery.classList.remove('wobble-element');
-      mystery.classList.add('revealed-bg');
-      
-      const item = soundItems.find(i => i.id === itemId);
-      const emojiDisplay = document.getElementById(`emoji-display-${itemId}`);
-      emojiDisplay.innerText = item.emoji;
-
-      // Hide guessing area, show clean revealed info box
-      const guessingArea = document.getElementById(`guessing-area-${itemId}`);
-      const revealedBox = document.getElementById(`revealed-box-${itemId}`);
-      if (guessingArea) guessingArea.style.display = 'none';
-      if (revealedBox) revealedBox.style.display = 'flex';
-
-      // Increment score
-      totalScore++;
+      renderFlashcard();
       updateScoreUI();
-      
-      // Unlock badge in sticker book
-      unlockSticker(itemId);
 
-      // Check if all 10 cards solved
-      if (totalScore === 10) {
+      // Check if all 10 cards revealed
+      const totalRevealed = Object.values(cardStates).filter(s => s.revealed).length;
+      if (totalRevealed === 10) {
         setTimeout(() => {
           showVictoryModal();
         }, 1200);
       }
     }
 
-    // --- HIDE ANSWER AGAIN ---
-    function hideCardAgain(itemId) {
-      const state = gameState[itemId];
-      state.guessed = false;
-
-      // Re-enable/re-render card to reset guessing choices
-      const card = document.getElementById(`card-${itemId}`);
-      card.classList.remove('card-revealed');
-
-      const status = document.getElementById(`status-${itemId}`);
-      status.innerText = 'MYSTERY 🤫';
-      status.className = 'card-status status-mystery';
-
-      const mystery = document.getElementById(`mystery-${itemId}`);
-      mystery.classList.add('wobble-element');
-      mystery.classList.remove('revealed-bg');
-
-      const emojiDisplay = document.getElementById(`emoji-display-${itemId}`);
-      emojiDisplay.innerText = '?';
-
-      const guessingArea = document.getElementById(`guessing-area-${itemId}`);
-      const revealedBox = document.getElementById(`revealed-box-${itemId}`);
-      if (guessingArea) guessingArea.style.display = 'flex';
-      if (revealedBox) revealedBox.style.display = 'none';
-
-      // Decrease score
-      totalScore = Math.max(0, totalScore - 1);
+    function hideCurrentCard() {
+      const item = soundItems[currentIndex];
+      cardStates[item.id].revealed = false;
+      renderFlashcard();
       updateScoreUI();
-
-      // Lock badge back
-      lockSticker(itemId);
     }
 
-    // --- UPDATE SCORE & STAMP COUNTER ---
-    function updateScoreUI() {
-      document.getElementById('score-val').innerText = totalScore;
-      document.getElementById('sticker-score-val').innerText = totalScore;
-    }
-
-    // --- READ INSTRUCTIONS OUT LOUD (SpeechSynthesis) ---
-    function readInstructions() {
-      if ('speechSynthesis' in window) {
-        // Cancel currently active speech
-        window.speechSynthesis.cancel();
-        
-        const btn = document.getElementById('help-btn');
-        btn.classList.add('reading-active');
-        helpSpeakerActive = true;
-        
-        // Wait 50ms before calling speak to give iOS Safari time to process cancel()
-        setTimeout(() => {
-          const utterance = new SpeechSynthesisUtterance(
-            "Hi friends! Press the big yellow buttons to hear a mystery sound. Think about what makes the sound, tell your class or teacher your guess, and then tap Reveal Answer to see if you got it right! Can you unlock all ten badges?"
-          );
-          utterance.volume = 1.0; // Force maximum speech volume
-          utterance.pitch = 1.35; // Cute child-friendly pitch
-          utterance.rate = 0.85;  // Clear, slow rate
-          
-          utterance.onend = () => {
-            btn.classList.remove('reading-active');
-            helpSpeakerActive = false;
-          };
-
-          utterance.onerror = () => {
-            btn.classList.remove('reading-active');
-            helpSpeakerActive = false;
-          };
-
-          window.speechSynthesis.speak(utterance);
-        }, 50);
-      } else {
-        alert("Oh no! Your device does not support reading out loud. Ask a teacher for help!");
-      }
-    }
-
-    // --- VICTORY CELEBRATION MODAL ---
-    function showVictoryModal() {
-      const modal = document.getElementById('victory-modal');
-      modal.classList.add('active');
-      
-      // Stop currently playing card sound
+    // --- 7. NAVIGATION CONTROLLER ---
+    function navigateCard(direction) {
+      // Stop current playing audio when changing cards
       if (currentAudio) {
         currentAudio.pause();
         currentAudio = null;
       }
       if (currentPlayingId) {
-        setPlayingStateUI(currentPlayingId, false);
+        setPlayingState(currentPlayingId, false);
         currentPlayingId = null;
       }
 
-      // Launch Confetti
+      const newIndex = currentIndex + direction;
+      if (newIndex >= 0 && newIndex < soundItems.length) {
+        currentIndex = newIndex;
+        renderFlashcard();
+      }
+    }
+
+    function jumpToCard(index) {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio = null;
+      }
+      if (currentPlayingId) {
+        setPlayingState(currentPlayingId, false);
+        currentPlayingId = null;
+      }
+      currentIndex = index;
+      renderFlashcard();
+      closeModal('deck-modal');
+    }
+
+    function updateNavigationUI() {
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const nextBtnText = document.getElementById('next-btn-text');
+
+      prevBtn.disabled = (currentIndex === 0);
+
+      if (currentIndex === soundItems.length - 1) {
+        nextBtnText.innerText = 'FINISH 🎉';
+      } else {
+        nextBtnText.innerText = 'NEXT →';
+      }
+
+      // Render Dots
+      const dotsContainer = document.getElementById('deck-tracker-dots');
+      dotsContainer.innerHTML = '';
+
+      soundItems.forEach((item, idx) => {
+        const dot = document.createElement('div');
+        let classes = 'deck-dot';
+        if (idx === currentIndex) classes += ' active-dot';
+        if (cardStates[item.id].revealed) classes += ' revealed-dot';
+        
+        dot.className = classes;
+        dot.innerText = idx + 1;
+        dot.onclick = () => jumpToCard(idx);
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    // --- 8. SCORE & DRAWERS ---
+    function updateScoreUI() {
+      const count = Object.values(cardStates).filter(s => s.revealed).length;
+      document.getElementById('score-val').innerText = count;
+      renderDeckDrawer();
+      renderStickerDrawer();
+    }
+
+    function renderDeckDrawer() {
+      const container = document.getElementById('deck-grid-container');
+      container.innerHTML = '';
+
+      soundItems.forEach((item, idx) => {
+        const thumb = document.createElement('div');
+        let classes = 'deck-card-thumb';
+        if (idx === currentIndex) classes += ' current-thumb';
+        if (cardStates[item.id].revealed) classes += ' revealed-thumb';
+
+        thumb.className = classes;
+        thumb.innerHTML = `
+          <span style="font-size: 12px; font-weight: 900;">CARD #${idx + 1}</span>
+          <span style="font-size: 32px;">${cardStates[item.id].revealed ? item.emoji : '❓'}</span>
+          <span style="font-size: 13px; font-weight: 800;">${cardStates[item.id].revealed ? item.name : 'Mystery'}</span>
+        `;
+        thumb.onclick = () => jumpToCard(idx);
+        container.appendChild(thumb);
+      });
+    }
+
+    function renderStickerDrawer() {
+      const container = document.getElementById('sticker-grid-container');
+      container.innerHTML = '';
+
+      soundItems.forEach((item, idx) => {
+        const isUnlocked = cardStates[item.id].revealed;
+        const slot = document.createElement('div');
+        slot.className = `sticker-slot ${isUnlocked ? 'sticker-unlocked' : 'sticker-locked'}`;
+        if (isUnlocked) slot.style.backgroundColor = item.bgTheme;
+
+        slot.innerHTML = `
+          <div class="sticker-emoji">${isUnlocked ? item.emoji : '🔒'}</div>
+          <div class="sticker-title">${isUnlocked ? item.sticker : `Badge ${idx + 1}`}</div>
+        `;
+        container.appendChild(slot);
+      });
+    }
+
+    // --- 9. MODALS & UTILITIES ---
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.warn("Fullscreen request error:", err);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    function readInstructions() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const btn = document.getElementById('help-btn');
+        btn.classList.add('reading-active');
+
+        setTimeout(() => {
+          const item = soundItems[currentIndex];
+          let text = `Card number ${currentIndex + 1}. Press the big yellow button to hear the mystery sound, tell your class your guess, and tap Reveal Answer!`;
+          if (cardStates[item.id].revealed) {
+            text = `This sound is ${item.name}! ${item.soundWord}`;
+          }
+
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.volume = 1.0;
+          utterance.pitch = 1.25;
+          utterance.rate = 0.9;
+
+          utterance.onend = () => btn.classList.remove('reading-active');
+          utterance.onerror = () => btn.classList.remove('reading-active');
+
+          window.speechSynthesis.speak(utterance);
+        }, 50);
+      }
+    }
+
+    // --- 10. KEYBOARD SHORTCUTS FOR PRESENTER ---
+    window.addEventListener('keydown', (e) => {
+      // Don't trigger if typing in an input
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+      switch (e.key) {
+        case ' ':
+        case 'p':
+        case 'P':
+          e.preventDefault();
+          triggerCurrentSound();
+          break;
+
+        case 'ArrowDown':
+        case 'Enter':
+        case 'r':
+        case 'R':
+          e.preventDefault();
+          if (cardStates[soundItems[currentIndex].id].revealed) {
+            hideCurrentCard();
+          } else {
+            revealCurrentCard();
+          }
+          break;
+
+        case 'ArrowRight':
+        case 'n':
+        case 'N':
+          e.preventDefault();
+          navigateCard(1);
+          break;
+
+        case 'ArrowLeft':
+        case 'b':
+        case 'B':
+          e.preventDefault();
+          navigateCard(-1);
+          break;
+
+        case 'm':
+        case 'M':
+        case 'g':
+        case 'G':
+          e.preventDefault();
+          const deckModal = document.getElementById('deck-modal');
+          if (deckModal.classList.contains('active')) {
+            closeModal('deck-modal');
+          } else {
+            openModal('deck-modal');
+          }
+          break;
+
+        case 'f':
+        case 'F':
+          e.preventDefault();
+          toggleFullscreen();
+          break;
+      }
+    });
+
+    // --- 11. VICTORY & CONFETTI ENGINE ---
+    function showVictoryModal() {
+      openModal('victory-modal');
       startConfetti();
     }
 
-    // --- RESTART GAME ---
-    function restartGame() {
-      const modal = document.getElementById('victory-modal');
-      modal.classList.remove('active');
+    function restartPresentation() {
+      closeModal('victory-modal');
       stopConfetti();
-      initGame();
+      soundItems.forEach(item => {
+        cardStates[item.id].revealed = false;
+        cardStates[item.id].playing = false;
+      });
+      currentIndex = 0;
+      renderFlashcard();
+      updateScoreUI();
     }
 
-    // --- CANVAS CONFETTI ENGINE ---
     let confettiActive = false;
     let confettiParticles = [];
     let confettiAnimationId = null;
@@ -1567,9 +1485,8 @@
 
       confettiActive = true;
       confettiParticles = [];
-      const colors = ['#fde047', '#ff53cd', '#00ffcc', '#c084fc', '#f87171', '#38bdf8'];
+      const colors = ['#fde047', '#ff53cd', '#00ffcc', '#c084fc', '#ff9900', '#38bdf8'];
 
-      // Generate particles
       for (let i = 0; i < 150; i++) {
         confettiParticles.push({
           x: Math.random() * canvas.width,
@@ -1594,9 +1511,7 @@
           p.x += Math.sin(p.tiltAngle);
           p.tilt = Math.sin(p.tiltAngle - idx / 3) * 15;
 
-          if (p.y < canvas.height) {
-            stillFalling = true;
-          }
+          if (p.y < canvas.height) stillFalling = true;
 
           ctx.beginPath();
           ctx.lineWidth = p.r;
@@ -1628,18 +1543,10 @@
       canvas.style.display = 'none';
     }
 
-    // Handle canvas resizing
-    window.addEventListener('resize', () => {
-      const canvas = document.getElementById('confetti-canvas');
-      if (canvas && canvas.style.display === 'block') {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    });
-
-    // --- GAME LAUNCH ---
+    // Initialize Page
     window.onload = () => {
-      initGame();
+      renderFlashcard();
+      updateScoreUI();
     };
   </script>
 </body>
