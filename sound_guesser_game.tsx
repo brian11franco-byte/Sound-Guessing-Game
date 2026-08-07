@@ -100,6 +100,12 @@ const customStyles = `
   .wave-bar {
     animation: sound-wave 0.5s ease-in-out infinite;
   }
+
+  @media (orientation: landscape) and (max-height: 650px) {
+    .flashcard-3d-wrapper {
+      min-height: calc(100vh - 130px) !important;
+    }
+  }
 `;
 
 class AudioEngine {

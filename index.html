@@ -831,6 +831,135 @@
       100% { box-shadow: 0 0 0 20px rgba(0, 255, 204, 0), 8px 8px 0px 0px var(--border-color); }
     }
 
+    /* --- MOBILE-FIRST LANDSCAPE OPTIMIZATION --- */
+    @media (orientation: landscape) and (max-height: 650px) {
+      body {
+        padding: 8px 16px;
+      }
+
+      .app-container {
+        gap: 10px;
+      }
+
+      header {
+        padding: 8px 16px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 12px;
+      }
+
+      .header-badge-row {
+        display: none;
+      }
+
+      .header-title {
+        font-size: 20px;
+      }
+
+      .tool-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+        border-radius: 8px;
+      }
+
+      .stage-container {
+        gap: 10px;
+      }
+
+      .flashcard-wrapper, .flashcard {
+        min-height: calc(100vh - 130px);
+        border-radius: 20px;
+      }
+
+      .card-face {
+        padding: 16px 24px;
+        border-radius: 20px;
+        box-shadow: 6px 6px 0px 0px var(--border-color);
+      }
+
+      .card-top-bar {
+        padding-bottom: 8px;
+      }
+
+      .card-number-tag {
+        font-size: 14px;
+        padding: 4px 10px;
+      }
+
+      .card-category-tag {
+        font-size: 13px;
+        padding: 4px 10px;
+      }
+
+      /* Side-by-side split layout inside card in landscape */
+      .card-center-stage {
+        flex-direction: row;
+        gap: 24px;
+        padding: 6px 0;
+      }
+
+      .mystery-orb, .revealed-emoji-orb {
+        width: 120px;
+        height: 120px;
+        font-size: 64px;
+        box-shadow: 6px 6px 0px 0px var(--border-color);
+      }
+
+      .giant-play-btn {
+        height: 56px;
+        font-size: 18px;
+        max-width: 280px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        box-shadow: 4px 4px 0px 0px var(--border-color);
+      }
+
+      .giant-reveal-btn {
+        font-size: 18px;
+        padding: 10px 20px;
+        max-width: 320px;
+        border-radius: 12px;
+        box-shadow: 4px 4px 0px 0px var(--border-color);
+      }
+
+      .revealed-title {
+        font-size: 36px;
+      }
+
+      .revealed-sound-word {
+        font-size: 20px;
+        padding: 4px 16px;
+      }
+
+      .replay-btn, .hide-again-btn {
+        padding: 10px 16px;
+        font-size: 15px;
+      }
+
+      .presenter-nav-bar {
+        padding: 8px 16px;
+        border-radius: 14px;
+      }
+
+      .nav-arrow-btn {
+        font-size: 16px;
+        padding: 8px 18px;
+        min-width: 110px;
+        border-radius: 10px;
+      }
+
+      .deck-dot {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+      }
+
+      .keyboard-hint-bar {
+        display: none;
+      }
+    }
+
     /* CONFETTI CANVAS */
     #confetti-canvas {
       position: fixed;
