@@ -341,16 +341,16 @@
     }
 
     .mystery-orb {
-      width: 180px;
-      height: 180px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
       background-color: var(--color-white);
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 10px 10px 0px 0px var(--border-color);
+      box-shadow: 12px 12px 0px 0px var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 96px;
+      font-size: 130px;
       font-weight: 900;
       position: relative;
       transition: transform 0.3s ease;
@@ -358,9 +358,17 @@
 
     @media (min-width: 768px) {
       .mystery-orb {
-        width: 240px;
-        height: 240px;
-        font-size: 130px;
+        width: 300px;
+        height: 300px;
+        font-size: 180px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .mystery-orb {
+        width: 340px;
+        height: 340px;
+        font-size: 210px;
       }
     }
 
@@ -449,25 +457,33 @@
 
     /* REVEALED CARD BACK CONTENT */
     .revealed-emoji-orb {
-      width: 180px;
-      height: 180px;
+      width: 220px;
+      height: 220px;
       border-radius: 50%;
       background-color: var(--color-green);
       border: var(--border-width) solid var(--border-color);
-      box-shadow: 10px 10px 0px 0px var(--border-color);
+      box-shadow: 12px 12px 0px 0px var(--border-color);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 100px;
+      font-size: 130px;
       margin-bottom: 10px;
       animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     @media (min-width: 768px) {
       .revealed-emoji-orb {
-        width: 240px;
-        height: 240px;
-        font-size: 135px;
+        width: 300px;
+        height: 300px;
+        font-size: 180px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .revealed-emoji-orb {
+        width: 340px;
+        height: 340px;
+        font-size: 210px;
       }
     }
 

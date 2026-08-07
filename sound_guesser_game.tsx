@@ -381,7 +381,7 @@ export function App() {
                 </div>
 
                 <div className="flex flex-col items-center justify-center gap-6 my-auto">
-                  <div className={`w-44 h-44 md:w-60 md:h-60 rounded-full bg-white neo-border neo-shadow flex items-center justify-center text-8xl md:text-9xl font-black ${
+                  <div className={`w-56 h-56 md:w-76 md:h-76 rounded-full bg-white neo-border neo-shadow flex items-center justify-center text-9xl md:text-[160px] font-black ${
                     currentItemState.playing ? 'bg-[#00ffcc] animate-pulse' : 'wobble-element'
                   }`}>
                     ?
@@ -429,7 +429,7 @@ export function App() {
                 </div>
 
                 <div className="flex flex-col items-center justify-center gap-4 my-auto">
-                  <div className="w-44 h-44 md:w-60 md:h-60 rounded-full bg-[#00ffcc] neo-border neo-shadow flex items-center justify-center text-8xl md:text-9xl animate-bounce">
+                  <div className="w-56 h-56 md:w-76 md:h-76 rounded-full bg-[#00ffcc] neo-border neo-shadow flex items-center justify-center text-9xl md:text-[160px] animate-bounce">
                     {currentItem.emoji}
                   </div>
 
