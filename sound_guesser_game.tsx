@@ -365,11 +365,11 @@ export function App() {
         {/* PRESENTER FLASHCARD STAGE */}
         <main className="flex flex-col items-center gap-6">
           
-          <div className="w-full flashcard-3d-wrapper min-h-[560px] md:min-h-[680px]">
+          <div className="w-full flashcard-3d-wrapper min-h-[640px] md:min-h-[760px]">
             <div className={`flashcard-inner ${currentItemState.guessed ? 'is-flipped' : ''}`}>
               
               {/* CARD FRONT */}
-              <div className={`flashcard-face absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-12 rounded-3xl flex flex-col justify-between items-center ${currentItem.bgTheme}`}>
+              <div className={`flashcard-face absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-10 rounded-3xl flex flex-col justify-between items-center ${currentItem.bgTheme}`}>
                 
                 <div className="w-full flex justify-between items-center pb-4 border-b-4 border-dashed border-black">
                   <span className="bg-black text-white text-base md:text-xl font-black px-4 py-2 neo-border">
@@ -380,8 +380,8 @@ export function App() {
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-center gap-6 my-auto">
-                  <div className={`w-56 h-56 md:w-76 md:h-76 rounded-full bg-white neo-border neo-shadow flex items-center justify-center text-9xl md:text-[160px] font-black ${
+                <div className="flex flex-col items-center justify-center gap-5 my-auto">
+                  <div className={`w-52 h-52 md:w-72 md:h-72 rounded-full bg-white neo-border neo-shadow flex items-center justify-center text-8xl md:text-[160px] font-black ${
                     currentItemState.playing ? 'bg-[#00ffcc] animate-pulse' : 'wobble-element'
                   }`}>
                     ?
@@ -417,7 +417,7 @@ export function App() {
               </div>
 
               {/* CARD BACK */}
-              <div className={`flashcard-face flashcard-back absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-12 rounded-3xl flex flex-col justify-between items-center bg-white ${currentItem.bgTheme}`}>
+              <div className={`flashcard-face flashcard-back absolute inset-0 w-full h-full neo-border neo-shadow-lg p-6 md:p-10 rounded-3xl flex flex-col justify-between items-center bg-white ${currentItem.bgTheme}`}>
                 
                 <div className="w-full flex justify-between items-center pb-4 border-b-4 border-dashed border-black">
                   <span className="bg-black text-white text-base md:text-xl font-black px-4 py-2 neo-border">
@@ -429,7 +429,7 @@ export function App() {
                 </div>
 
                 <div className="flex flex-col items-center justify-center gap-4 my-auto">
-                  <div className="w-56 h-56 md:w-76 md:h-76 rounded-full bg-[#00ffcc] neo-border neo-shadow flex items-center justify-center text-9xl md:text-[160px] animate-bounce">
+                  <div className="w-52 h-52 md:w-72 md:h-72 rounded-full bg-[#00ffcc] neo-border neo-shadow flex items-center justify-center text-8xl md:text-[160px] animate-bounce">
                     {currentItem.emoji}
                   </div>
 
@@ -465,7 +465,7 @@ export function App() {
           </div>
 
           {/* PRESENTER NAVIGATION BAR */}
-          <nav className="w-full bg-white neo-border neo-shadow p-4 md:p-5 rounded-2xl flex items-center justify-between gap-4">
+          <nav className="relative z-10 mt-4 w-full bg-white neo-border neo-shadow p-4 md:p-5 rounded-2xl flex items-center justify-between gap-4">
             <button
               onClick={() => setCurrentIndex(prev => Math.max(0, prev - 1))}
               disabled={currentIndex === 0}
