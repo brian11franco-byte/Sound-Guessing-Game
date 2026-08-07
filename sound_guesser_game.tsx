@@ -138,6 +138,15 @@ class AudioEngine {
 
 const soundSynth = new AudioEngine();
 
+function shuffleArray(arr) {
+  const array = [...arr];
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
 const soundItemsRaw = [
   { id: 1, name: "Dog", emoji: "🐶", soundWord: "WOOF WOOF!", category: "🐾 Animal", bgTheme: "bg-[#ffe6e6]", soundFile: "Dog Sound.mp3", sticker: "Puppy Pal" },
   { id: 2, name: "Cat", emoji: "🐱", soundWord: "MEOW MEOW!", category: "🐾 Animal", bgTheme: "bg-[#e6f9ff]", soundFile: "Cat Sound.mp3", sticker: "Kitty Star" },
@@ -152,7 +161,7 @@ const soundItemsRaw = [
 ];
 
 export function App() {
-  const [items] = useState(soundItemsRaw);
+  const [items, setItems] = useState(() => shuffleArray(soundItemsRaw));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [gameState, setGameState] = useState(
     soundItemsRaw.reduce((acc, item) => {
@@ -284,6 +293,7 @@ export function App() {
   };
 
   const restartGame = () => {
+    setItems(shuffleArray(soundItemsRaw));
     setGameState(
       soundItemsRaw.reduce((acc, item) => {
         acc[item.id] = { guessed: false, playing: false };

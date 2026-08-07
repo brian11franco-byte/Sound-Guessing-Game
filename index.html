@@ -1034,8 +1034,18 @@
 
   <!-- SOUND ENGINE & JAVASCRIPT LOGIC -->
   <script>
+    // --- Fisher-Yates Random Shuffle ---
+    function shuffleArray(arr) {
+      const array = [...arr];
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
     // --- 1. SOUND ITEMS DATASET ---
-    const soundItems = [
+    const masterSoundItems = [
       { id: 1, name: "Dog", emoji: "🐶", soundWord: "WOOF WOOF!", category: "🐾 Animal", bgTheme: "#ffe6e6", soundFile: "Dog Sound.mp3", sticker: "Puppy Pal", synthName: "Dog" },
       { id: 2, name: "Cat", emoji: "🐱", soundWord: "MEOW MEOW!", category: "🐾 Animal", bgTheme: "#e6f9ff", soundFile: "Cat Sound.mp3", sticker: "Kitty Star", synthName: "Cat" },
       { id: 3, name: "Cow", emoji: "🐮", soundWord: "MOO MOO!", category: "🐾 Animal", bgTheme: "#fffbe6", soundFile: "Cow Sound.mp3", sticker: "Moo Hero", synthName: "Cow" },
@@ -1048,9 +1058,12 @@
       { id: 10, name: "Clock Tick", emoji: "⏰", soundWord: "TICK TOCK!", category: "🏠 Household", bgTheme: "#ffebec", soundFile: "Clock Tick Sound.mp3", sticker: "Time Keeper", synthName: "Clock" }
     ];
 
+    // Shuffled sequence per load
+    let soundItems = shuffleArray(masterSoundItems);
+
     // --- 2. GAME STATE ---
     let currentIndex = 0;
-    const cardStates = soundItems.reduce((acc, item) => {
+    const cardStates = masterSoundItems.reduce((acc, item) => {
       acc[item.id] = { revealed: false, playing: false };
       return acc;
     }, {});
@@ -1471,7 +1484,8 @@
     function restartPresentation() {
       closeModal('victory-modal');
       stopConfetti();
-      soundItems.forEach(item => {
+      soundItems = shuffleArray(masterSoundItems);
+      masterSoundItems.forEach(item => {
         cardStates[item.id].revealed = false;
         cardStates[item.id].playing = false;
       });
